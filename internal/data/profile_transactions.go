@@ -113,14 +113,34 @@ func rollbackProfileTransaction(tx pgx.Tx){
 // last values remain unchanged, are not guessed/concatenated, and imply no verification.
 func(m *UserProfileModel)savePrivateProfileIdentityTx(ctx context.Context,tx pgx.Tx,p *UserProfile)error{
  if p.FullLegalName==nil{return nil}
- _,err:=tx.Exec(ctx,`INSERT INTO user_profile_private_identities(user_id,full_legal_name) VALUES($1,$2) ON CONFLICT(user_id) DO UPDATE SET full_legal_name=EXCLUDED.full_legal_name,updated_at=clock_timestamp() WHERE user_profile_private_identities.full_legal_name IS DISTINCT FROM EXCLUDED.full_legal_name`,p.UserID,*p.FullLegalName);return err
+ var birth *time.Time
+ if p.DateOfBirth!=nil {
+  parsed,err:=time.Parse("2006-01-02",*p.DateOfBirth);if err!=nil{return ErrUserProfileInvalidInput};birth=&parsed
+ }
+ _,err:=tx.Exec(ctx,`
+  INSERT INTO user_profile_private_identities
+   (user_id, full_legal_name, date_of_birth, eligibility_country, eligibility_state)
+  VALUES ($1, $2, $3::date, $4, $5)
+  ON CONFLICT (user_id) DO UPDATE SET
+   full_legal_name = EXCLUDED.full_legal_name,
+   date_of_birth = COALESCE(EXCLUDED.date_of_birth, user_profile_private_identities.date_of_birth),
+   eligibility_country = EXCLUDED.eligibility_country,
+   eligibility_state = EXCLUDED.eligibility_state,
+   updated_at = clock_timestamp()
+  WHERE user_profile_private_identities.full_legal_name IS DISTINCT FROM EXCLUDED.full_legal_name
+     OR (EXCLUDED.date_of_birth IS NOT NULL
+         AND user_profile_private_identities.date_of_birth IS DISTINCT FROM EXCLUDED.date_of_birth)
+     OR user_profile_private_identities.eligibility_country IS DISTINCT FROM EXCLUDED.eligibility_country
+     OR user_profile_private_identities.eligibility_state IS DISTINCT FROM EXCLUDED.eligibility_state
+ `, p.UserID, *p.FullLegalName, birth, p.EligibilityCountry, p.EligibilityState)
+ return err
 }
 
 // Private legal identity is loaded only for owner workflows, never directory,
 // moderation or general administrative reads. Names are not auto-converted.
 func(m *UserProfileModel)LoadPrivateProfileIdentityTx(ctx context.Context,tx pgx.Tx,p *UserProfile)error{
  if p==nil{return nil}
- return tx.QueryRow(ctx,`SELECT (SELECT full_legal_name FROM user_profile_private_identities WHERE user_id=$1)`,p.UserID).Scan(&p.FullLegalName)
+ return tx.QueryRow(ctx,`SELECT (SELECT full_legal_name FROM user_profile_private_identities WHERE user_id=$1), (SELECT to_char(date_of_birth,'YYYY-MM-DD') FROM user_profile_private_identities WHERE user_id=$1), (SELECT eligibility_country FROM user_profile_private_identities WHERE user_id=$1), (SELECT eligibility_state FROM user_profile_private_identities WHERE user_id=$1)`,p.UserID).Scan(&p.FullLegalName,&p.DateOfBirth,&p.EligibilityCountry,&p.EligibilityState)
 }
 func(m *UserProfileModel)OwnProfileRelationsTx(ctx context.Context,tx pgx.Tx,p *UserProfile)error{
  if err:=m.LoadPrivateProfileIdentityTx(ctx,tx,p);err!=nil{return err}

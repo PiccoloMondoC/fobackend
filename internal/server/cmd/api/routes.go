@@ -78,6 +78,7 @@ func (app *Application) Routes() http.Handler {
 			"Content-Type",
 			"X-CSRF-Token",
 			"X-Merchant-ID",
+			"Idempotency-Key",
 			// Administrative profile operations name their target account
 			// with this header; without it browsers could not reach them.
 			"X-Target-User-ID",
@@ -1382,6 +1383,10 @@ func (app *Application) Routes() http.Handler {
 		})
 
         // AuthMiddleware enforces identity completion; only exact self-service transports are exempt.
+        v1.With(app.AuthMiddleware, app.RequireAuthenticatedUser).Get("/my-radar/watches", app.ListConsumerWatchesHandler)
+        v1.With(app.AuthMiddleware, app.RequireAuthenticatedUser).Put("/my-radar/watches/{futureOfferingID}", app.SetConsumerWatchHandler)
+        v1.With(app.AuthMiddleware, app.RequireAuthenticatedUser).Delete("/my-radar/watches/{futureOfferingID}", app.SetConsumerWatchHandler)
+
         v1.Route("/user-profile", func(up chi.Router) {
             up.Use(app.AuthMiddleware, app.RequireAuthenticatedUser, app.profileServiceContext)
             up.Get("/self", app.GetOwnUserProfileHandler)

@@ -1,4 +1,7 @@
+// Package services coordinates application workflows, authorization, and transactional domain operations.
+//
 // focodebase/fobackend/internal/services/email_confirmation_integration_test.go
+//
 //
 // PostgreSQL integration tests for the email-confirmation credential pair:
 // link token plus independent manual six-digit code.

@@ -10,8 +10,11 @@ import (
  "regexp"
  "sort"
  "strings"
+ "time"
  "unicode"
  "unicode/utf8"
+
+ "github.com/PiccoloMondoC/focodebase/fobackend/internal/signals"
 )
 
 var (
@@ -30,12 +33,15 @@ type ProfileFieldErrors map[string]string
 func (e ProfileFieldErrors) Error() string { return "invalid profile fields" }
 func (e ProfileFieldErrors) Is(target error) bool { return target == ErrUserProfileInvalidInput }
 
-func ProfileFieldNames() []string { return []string{"full_legal_name","user_handle","phone","preferred_contact","avatar_url","bio","location","company","website"} }
+func ProfileFieldNames() []string { return []string{"full_legal_name","user_handle","date_of_birth","eligibility_country","eligibility_state","phone","preferred_contact","avatar_url","bio","location","company","website"} }
 func ProfileFieldValue(p *UserProfile, field string) *string {
  if p == nil {return nil}
  switch field {
  case "full_legal_name":return p.FullLegalName
  case "user_handle":return p.UserHandle
+ case "date_of_birth":return p.DateOfBirth
+ case "eligibility_country":return p.EligibilityCountry
+ case "eligibility_state":return p.EligibilityState
  case "phone":return p.Phone
  case "preferred_contact":return &p.PreferredContact
  case "avatar_url":return p.AvatarURL
@@ -64,6 +70,12 @@ func ProfileFieldProblem(field string, value *string) string {
  if !profileClean(v, field=="bio") {return "invalid_characters"}
  limit:=200
  switch field {
+ case "date_of_birth":
+  birth,err:=time.Parse("2006-01-02",v)
+  now:=time.Now().UTC();today:=time.Date(now.Year(),now.Month(),now.Day(),0,0,0,0,time.UTC)
+  if err!=nil || birth.Year()<1 || birth.After(today) {return "invalid_date"}
+ case "eligibility_country":if v!="US" {return "unsupported_jurisdiction"}
+ case "eligibility_state":if _,err:=signals.USMinimum(v);err!=nil{return "invalid_state"}
  case "full_legal_name":limit=300
  case "bio":limit=1000
  case "phone":if !profilePhone.MatchString(v){return "invalid_phone"}
@@ -81,6 +93,9 @@ func setProfileField(p *UserProfile, field string,v *string) {
  switch field {
  case "full_legal_name":p.FullLegalName=v
  case "user_handle":p.UserHandle=v
+ case "date_of_birth":p.DateOfBirth=v
+ case "eligibility_country":p.EligibilityCountry=v
+ case "eligibility_state":p.EligibilityState=v
  case "phone":p.Phone=v
  case "preferred_contact":p.PreferredContact="";if v!=nil{p.PreferredContact=*v}
  case "avatar_url":p.AvatarURL=v
@@ -100,12 +115,13 @@ func ApplyProfileChanges(p UserProfile, changes ProfileChanges, creating bool)(U
  for field,value:=range changes {
   if !known[field] {problems[field]="unknown_field";continue}
   var v *string
-  if value!=nil {s:=strings.TrimSpace(strings.ReplaceAll(*value,"\r\n","\n"));if field=="user_handle" || field=="preferred_contact" {s=strings.ToLower(s)};if s!=""{v=&s}}
-  if (field=="full_legal_name"||field=="user_handle"||field=="preferred_contact") && v==nil {problems[field]="required";continue}
+  if value!=nil {s:=strings.TrimSpace(strings.ReplaceAll(*value,"\r\n","\n"));if field=="user_handle" || field=="preferred_contact" {s=strings.ToLower(s)};if field=="eligibility_country" || field=="eligibility_state" {s=strings.ToUpper(s)};if s!=""{v=&s}}
+  if (field=="full_legal_name"||field=="user_handle"||field=="date_of_birth"||field=="preferred_contact") && v==nil {problems[field]="required";continue}
   if code:=ProfileFieldProblem(field,v);code!="" {problems[field]=code;continue}
   if !profileEqual(ProfileFieldValue(&p,field),v){changed=append(changed,field);setProfileField(&p,field,v)}
  }
- if creating {for _,f:=range []string{"full_legal_name","user_handle"}{v:=ProfileFieldValue(&p,f);if v==nil || strings.TrimSpace(*v)=="" {problems[f]="required"}}}
+ if creating {for _,f:=range []string{"full_legal_name","user_handle","date_of_birth"}{v:=ProfileFieldValue(&p,f);if v==nil || strings.TrimSpace(*v)=="" {problems[f]="required"}}}
+ if p.EligibilityState!=nil && (p.EligibilityCountry==nil || *p.EligibilityCountry!="US") {problems["eligibility_country"]="country_required_for_state"}
  _, changingPhone := changes["phone"]; _, changingContact := changes["preferred_contact"]
  if (creating || changingPhone || changingContact) && p.PreferredContact=="phone" && (p.Phone==nil || !profilePhone.MatchString(*p.Phone)) {problems["phone"]="phone_required"}
  if len(problems)>0 {return UserProfile{},nil,problems}

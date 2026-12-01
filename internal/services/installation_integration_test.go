@@ -1,4 +1,7 @@
+// Package services coordinates application workflows, authorization, and transactional domain operations.
+//
 // focodebase/fobackend/internal/services/installation_integration_test.go
+//
 // Uses only the existing, explicitly disposable governance test harness.
 package services
 import (

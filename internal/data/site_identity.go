@@ -1,3 +1,7 @@
+// Package data provides persistence models, database operations, and data-integrity validation.
+//
+// focodebase/fobackend/internal/data/site_identity.go
+//
 // BUSINESS-NEUTRAL SOURCE RULE — BEG 3.17–3.18
 // CE and engineering own this naming rule. Use platform for neutral internal
 // identifiers; use the platform in general UI prose. Capitalize Platform only
@@ -15,7 +19,6 @@
 // violations are not automatically grandfathered or approved.
 
 //
-// focodebase/fobackend/internal/data/site_identity.go
 // CE: one versioned presentation aggregate, one immutable history event per commit.
 // Schema ownership remains exclusively in database.go. Transaction policy belongs
 // to services; these methods never commit a caller's transaction.

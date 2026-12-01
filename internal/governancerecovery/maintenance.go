@@ -1,8 +1,11 @@
+// Package governancerecovery implements infrastructure-only governance recovery and approval verification.
+//
+// focodebase/fobackend/internal/governancerecovery/maintenance.go
+//
 // Infrastructure-only maintenance recovery. No HTTP package imports this file.
 // Detached Board/CIO approvals bind a maintenance-specific domain, full reviewed
 // state, operator request and ceremony UUID. Recovery changes no Root standing.
 //
-// focodebase/fobackend/internal/governancerecovery/maintenance.go
 package governancerecovery
 
 import (

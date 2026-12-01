@@ -35,7 +35,7 @@ func TestCEProfileFieldRules(t *testing.T){
 func TestCEProfileCreationAndNormalization(t *testing.T){
  seed:=UserProfile{PreferredContact:"email"}
  _,_,err:=ApplyProfileChanges(seed,ProfileChanges{},true);if !errors.Is(err,ErrUserProfileInvalidInput){t.Fatal("missing names accepted")}
- p,_,err:=ApplyProfileChanges(seed,ProfileChanges{"full_legal_name":ceProfileString(" Ada Lovelace "),"user_handle":ceProfileString(" ADA_1 ")},true)
+ p,_,err:=ApplyProfileChanges(seed,ProfileChanges{"full_legal_name":ceProfileString(" Ada Lovelace "),"user_handle":ceProfileString(" ADA_1 "),"date_of_birth":ceProfileString("1990-12-10")},true)
  if err!=nil||*p.FullLegalName!="Ada Lovelace"||*p.UserHandle!="ada_1"{t.Fatal("normalization failed")}
  _,_,err=ApplyProfileChanges(p,ProfileChanges{"is_flagged":ceProfileString("false")},false);if !errors.Is(err,ErrUserProfileInvalidInput){t.Fatal("moderation accepted as ordinary field")}
  _,_,err=ApplyProfileChanges(p,ProfileChanges{"preferred_contact":ceProfileString("phone")},false);if !errors.Is(err,ErrUserProfileInvalidInput){t.Fatal("phone preference accepted without phone")}
@@ -53,7 +53,13 @@ func TestCEInitialProfileRequiresLegalNameAndHandle(t *testing.T){
   if _,_,err:=ApplyProfileChanges(UserProfile{PreferredContact:"email"},changes,true);!errors.Is(err,ErrUserProfileInvalidInput){t.Fatal("incomplete initial identity accepted")}
  }
  for _,name:=range []string{"Sukarno","王小明","Dr. María del Carmen García III"}{
-  p,_,err:=ApplyProfileChanges(UserProfile{PreferredContact:"email"},ProfileChanges{"full_legal_name":&name,"user_handle":ceProfileString("sunrise")},true)
+  p,_,err:=ApplyProfileChanges(UserProfile{PreferredContact:"email"},ProfileChanges{"full_legal_name":&name,"user_handle":ceProfileString("sunrise"),"date_of_birth":ceProfileString("1990-12-10")},true)
   if err!=nil||p.FullLegalName==nil||*p.FullLegalName!=name{t.Fatal("legitimate full legal name was split or rejected")}
  }
+}
+
+func TestCEPrivateBirthDateValidation(t *testing.T){
+ for _,value:=range []string{"2025-02-29","2999-01-01","0000-01-01","12/10/1990"}{if ProfileFieldProblem("date_of_birth",&value)!="invalid_date"{t.Fatalf("invalid birth date accepted: %s",value)}}
+ value:="2000-02-29";if ProfileFieldProblem("date_of_birth",&value)!=""{t.Fatal("valid leap date rejected")}
+ if _,_,err:=ApplyProfileChanges(UserProfile{},ProfileChanges{"date_of_birth":nil},false);!errors.Is(err,ErrUserProfileInvalidInput){t.Fatal("mandatory birth date cleared")}
 }

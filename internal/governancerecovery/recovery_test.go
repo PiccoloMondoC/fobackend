@@ -1,3 +1,5 @@
+// Package governancerecovery implements infrastructure-only governance recovery and approval verification.
+//
 // focodebase/fobackend/internal/governancerecovery/recovery_test.go
 package governancerecovery
 import("testing";"github.com/google/uuid")

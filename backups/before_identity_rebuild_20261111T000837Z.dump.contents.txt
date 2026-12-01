@@ -1,0 +1,870 @@
+;
+; Archive created at 2026-11-11 00:08:37 UTC
+;     dbname: future_offerings_db
+;     TOC Entries: 859
+;     Compression: gzip
+;     Dump Version: 1.16-0
+;     Format: CUSTOM
+;     Integer: 4 bytes
+;     Offset: 8 bytes
+;     Dumped from database version: 17.5 (Debian 17.5-1.pgdg110+1)
+;     Dumped by pg_dump version: 17.5 (Debian 17.5-1.pgdg110+1)
+;
+;
+; Selected TOC Entries:
+;
+9; 2615 2200 SCHEMA - public superu
+5; 3079 16539 EXTENSION - btree_gist 
+5648; 0 0 COMMENT - EXTENSION btree_gist 
+3; 3079 16397 EXTENSION - citext 
+5649; 0 0 COMMENT - EXTENSION citext 
+4; 3079 16502 EXTENSION - pgcrypto 
+5650; 0 0 COMMENT - EXTENSION pgcrypto 
+2; 3079 16386 EXTENSION - uuid-ossp 
+5651; 0 0 COMMENT - EXTENSION "uuid-ossp" 
+407; 1255 17751 FUNCTION public assert_administrative_consistency(uuid) superu
+467; 1255 17689 FUNCTION public assert_installation_consistency() superu
+365; 1255 19556 FUNCTION public assert_maintenance_transition() superu
+547; 1255 19661 FUNCTION public assert_offering_beta_capacity() superu
+340; 1255 19490 FUNCTION public assert_root_continuity() superu
+326; 1255 19505 FUNCTION public assert_root_ledger_continuity() superu
+375; 1255 17752 FUNCTION public check_administrative_consistency() superu
+426; 1255 17757 FUNCTION public check_administrative_consistency_for_account() superu
+458; 1255 18595 FUNCTION public enforce_commerce_route_event_integrity() superu
+527; 1255 18566 FUNCTION public enforce_commerce_route_future_offering_ownership() superu
+412; 1255 17191 FUNCTION public enforce_lowercase_user_handle() superu
+668; 1255 18988 FUNCTION public enforce_merchant_billable_event_source_identity() superu
+437; 1255 18375 FUNCTION public enforce_user_engagement_action_selection_integrity() superu
+607; 1255 18861 FUNCTION public guard_merchant_registration() superu
+453; 1255 17730 FUNCTION public is_root_super_admin(uuid) superu
+362; 1255 19659 FUNCTION public lock_offering_before_engagement() superu
+631; 1255 19657 FUNCTION public lock_offering_before_selection() superu
+444; 1255 19515 FUNCTION public maintenance_document_valid(jsonb) superu
+655; 1255 19514 FUNCTION public maintenance_instant_valid(jsonb) superu
+609; 1255 18031 FUNCTION public merchant_future_offering_billing_period_boundary(date, integer) superu
+592; 1255 18034 FUNCTION public merchant_future_offering_billing_periods_enforce_immutability() superu
+490; 1255 18032 FUNCTION public merchant_future_offering_billing_periods_validate_insert() superu
+499; 1255 18010 FUNCTION public merchant_future_offering_service_periods_enforce_lifecycle() superu
+577; 1255 18008 FUNCTION public merchant_future_offering_service_periods_validate_insert() superu
+324; 1255 17985 FUNCTION public merchant_future_offering_service_terms_enforce_lifecycle() superu
+533; 1255 17190 FUNCTION public normalize_slug() superu
+385; 1255 17192 FUNCTION public prevent_reserved_user_handles() superu
+627; 1255 17760 FUNCTION public protect_administrative_account_removal() superu
+554; 1255 19484 FUNCTION public protect_continuity_evidence() superu
+644; 1255 19473 FUNCTION public protect_continuity_state() superu
+353; 1255 19580 FUNCTION public protect_future_offering_revisions() superu
+376; 1255 17745 FUNCTION public protect_governance_roles() superu
+551; 1255 17749 FUNCTION public protect_governing_permission_identity() superu
+637; 1255 19553 FUNCTION public protect_maintenance_evidence() superu
+535; 1255 19550 FUNCTION public protect_maintenance_state() superu
+504; 1255 17680 FUNCTION public protect_platform_bootstrap_claim() superu
+619; 1255 17683 FUNCTION public protect_platform_installation() superu
+572; 1255 19510 FUNCTION public protect_root_continuity_subject() superu
+417; 1255 17736 FUNCTION public protect_root_succession_ledger() superu
+448; 1255 17739 FUNCTION public protect_root_super_admin_account() superu
+511; 1255 17743 FUNCTION public protect_root_super_admin_appointment() superu
+524; 1255 17741 FUNCTION public protect_root_super_admin_role_assignment() superu
+469; 1255 17731 FUNCTION public protect_root_super_admin_row() superu
+537; 1255 17846 FUNCTION public protect_site_identity_history() superu
+634; 1255 17848 FUNCTION public protect_site_identity_history_truncate() superu
+361; 1255 17747 FUNCTION public protect_super_admin_permissions() superu
+450; 1255 17762 FUNCTION public refuse_governance_truncate() superu
+564; 1255 19561 FUNCTION public refuse_maintenance_setting() superu
+345; 1255 17686 FUNCTION public require_installation_bootstrap_ceremony() superu
+557; 1255 19472 FUNCTION public root_continuity_state() superu
+508; 1255 19280 FUNCTION public set_profile_updated_at() superu
+586; 1255 17189 FUNCTION public set_updated_at() superu
+456; 1255 17814 FUNCTION public site_presentation_valid(jsonb) superu
+492; 1255 19489 FUNCTION public validate_root_account(uuid) superu
+384; 1255 17734 FUNCTION public validate_root_super_admin_insert() superu
+284; 1259 18608 TABLE public actions superu
+235; 1259 17464 TABLE public activation_tokens superu
+245; 1259 17698 TABLE public administrative_appointments superu
+285; 1259 18620 TABLE public audit_logs superu
+289; 1259 18696 TABLE public audit_logs_default superu
+286; 1259 18642 TABLE public audit_logs_y2025 superu
+287; 1259 18660 TABLE public audit_logs_y2026 superu
+288; 1259 18678 TABLE public audit_logs_y2027 superu
+237; 1259 17506 TABLE public auth_token_blacklist superu
+253; 1259 17900 TABLE public catalog_installations superu
+252; 1259 17876 TABLE public categories superu
+282; 1259 18568 TABLE public commerce_route_events superu
+281; 1259 18540 TABLE public commerce_routes superu
+251; 1259 17862 TABLE public departments superu
+269; 1259 18254 TABLE public engagement_actions superu
+283; 1259 18597 TABLE public entity_types superu
+321; 1259 19646 TABLE public future_offering_beta_capacity superu
+318; 1259 19584 TABLE public future_offering_media superu
+319; 1259 19608 TABLE public future_offering_media_variants superu
+320; 1259 19631 TABLE public future_offering_publication superu
+317; 1259 19563 TABLE public future_offering_revisions superu
+280; 1259 18517 TABLE public future_offering_risk_flags superu
+279; 1259 18497 TABLE public future_offering_trust_review_decisions superu
+278; 1259 18467 TABLE public future_offering_trust_reviews superu
+226; 1259 17291 TABLE public global_handles superu
+225; 1259 17267 TABLE public media_objects superu
+293; 1259 18792 TABLE public merchant_accounts superu
+299; 1259 18990 TABLE public merchant_billable_event_fee_types superu
+298; 1259 18938 TABLE public merchant_billable_events superu
+296; 1259 18897 TABLE public merchant_billing_accounts superu
+297; 1259 18914 TABLE public merchant_billing_ledger_entries superu
+266; 1259 18195 TABLE public merchant_contacts superu
+265; 1259 18176 TABLE public merchant_domains superu
+300; 1259 19008 TABLE public merchant_fee_calculations superu
+302; 1259 19085 TABLE public merchant_fee_reversals superu
+259; 1259 18064 TABLE public merchant_fee_types superu
+277; 1259 18438 TABLE public merchant_fee_waivers superu
+257; 1259 18012 TABLE public merchant_future_offering_billing_periods superu
+268; 1259 18232 TABLE public merchant_future_offering_engagement_action_groups superu
+270; 1259 18269 TABLE public merchant_future_offering_engagement_options superu
+256; 1259 17987 TABLE public merchant_future_offering_service_periods superu
+255; 1259 17949 TABLE public merchant_future_offering_service_terms superu
+254; 1259 17912 TABLE public merchant_future_offerings superu
+267; 1259 18212 TABLE public merchant_future_offerings_assets superu
+271; 1259 18300 TABLE public merchant_future_offerings_events superu
+305; 1259 19187 TABLE public merchant_invoice_items superu
+304; 1259 19140 TABLE public merchant_invoices superu
+303; 1259 19114 TABLE public merchant_payment_methods superu
+306; 1259 19215 TABLE public merchant_payments superu
+258; 1259 18036 TABLE public merchant_platform_credit_accounts superu
+301; 1259 19057 TABLE public merchant_platform_credit_applications superu
+260; 1259 18079 TABLE public merchant_platform_credit_eligible_fee_types superu
+295; 1259 18863 TABLE public merchant_program_fee_schedules superu
+294; 1259 18819 TABLE public merchant_registrations superu
+263; 1259 18138 TABLE public merchant_trust_events superu
+264; 1259 18157 TABLE public merchant_trust_notes superu
+261; 1259 18095 TABLE public merchant_trust_profiles superu
+262; 1259 18118 TABLE public merchant_verifications superu
+250; 1259 17850 TABLE public merchants superu
+231; 1259 17381 TABLE public notification_channels superu
+230; 1259 17367 TABLE public notification_types superu
+234; 1259 17449 TABLE public oauth_login_states superu
+307; 1259 19251 TABLE public outbox_events superu
+292; 1259 18774 TABLE public password_resets superu
+239; 1259 17548 TABLE public permissions superu
+243; 1259 17623 TABLE public platform_bootstrap_claims superu
+244; 1259 17645 TABLE public platform_installation superu
+247; 1259 17793 TABLE public platform_setting_history superu
+246; 1259 17766 TABLE public platform_settings superu
+236; 1259 17489 TABLE public refresh_tokens superu
+240; 1259 17560 TABLE public role_permissions superu
+221; 1259 17193 TABLE public roles superu
+308; 1259 19314 TABLE public root_co_holder superu
+314; 1259 19454 TABLE public root_consultant_grants superu
+312; 1259 19399 TABLE public root_continuity_events superu
+311; 1259 19380 TABLE public root_honorary_standing superu
+241; 1259 17575 TABLE public root_succession_events superu
+310; 1259 19356 TABLE public root_succession_proposals superu
+309; 1259 19335 TABLE public root_successor_designations superu
+242; 1259 17603 TABLE public root_super_admin superu
+313; 1259 19422 TABLE public root_transfer_evidence superu
+323; 1259 20031 TABLE public signal_watch_commands superu
+322; 1259 20030 SEQUENCE public signal_watch_commands_sequence_seq superu
+248; 1259 17815 TABLE public site_identity superu
+249; 1259 17829 TABLE public site_identity_history superu
+315; 1259 19516 TABLE public site_maintenance_state superu
+316; 1259 19530 TABLE public site_maintenance_transitions superu
+228; 1259 17328 TABLE public social_platforms superu
+233; 1259 17425 TABLE public user_external_identities superu
+273; 1259 18352 TABLE public user_future_offering_engagement_action_selections superu
+274; 1259 18377 TABLE public user_future_offering_engagement_events superu
+276; 1259 18416 TABLE public user_future_offering_engagement_submission_items superu
+275; 1259 18394 TABLE public user_future_offering_engagement_submissions superu
+272; 1259 18321 TABLE public user_future_offering_engagements superu
+291; 1259 18753 TABLE public user_notification_channels superu
+232; 1259 17395 TABLE public user_notification_preferences superu
+290; 1259 18729 TABLE public user_notifications superu
+227; 1259 17308 TABLE public user_profile_moderation_logs superu
+224; 1259 17252 TABLE public user_profile_private_identities superu
+229; 1259 17342 TABLE public user_profile_social_links superu
+223; 1259 17229 TABLE public user_profiles superu
+238; 1259 17521 TABLE public user_role_assignments superu
+222; 1259 17211 TABLE public users superu
+4052; 0 0 TABLE ATTACH public audit_logs_default superu
+4049; 0 0 TABLE ATTACH public audit_logs_y2025 superu
+4050; 0 0 TABLE ATTACH public audit_logs_y2026 superu
+4051; 0 0 TABLE ATTACH public audit_logs_y2027 superu
+5603; 0 18608 TABLE DATA public actions superu
+5554; 0 17464 TABLE DATA public activation_tokens superu
+5564; 0 17698 TABLE DATA public administrative_appointments superu
+5607; 0 18696 TABLE DATA public audit_logs_default superu
+5604; 0 18642 TABLE DATA public audit_logs_y2025 superu
+5605; 0 18660 TABLE DATA public audit_logs_y2026 superu
+5606; 0 18678 TABLE DATA public audit_logs_y2027 superu
+5556; 0 17506 TABLE DATA public auth_token_blacklist superu
+5572; 0 17900 TABLE DATA public catalog_installations superu
+5571; 0 17876 TABLE DATA public categories superu
+5601; 0 18568 TABLE DATA public commerce_route_events superu
+5600; 0 18540 TABLE DATA public commerce_routes superu
+5570; 0 17862 TABLE DATA public departments superu
+5588; 0 18254 TABLE DATA public engagement_actions superu
+5602; 0 18597 TABLE DATA public entity_types superu
+5639; 0 19646 TABLE DATA public future_offering_beta_capacity superu
+5636; 0 19584 TABLE DATA public future_offering_media superu
+5637; 0 19608 TABLE DATA public future_offering_media_variants superu
+5638; 0 19631 TABLE DATA public future_offering_publication superu
+5635; 0 19563 TABLE DATA public future_offering_revisions superu
+5599; 0 18517 TABLE DATA public future_offering_risk_flags superu
+5598; 0 18497 TABLE DATA public future_offering_trust_review_decisions superu
+5597; 0 18467 TABLE DATA public future_offering_trust_reviews superu
+5545; 0 17291 TABLE DATA public global_handles superu
+5544; 0 17267 TABLE DATA public media_objects superu
+5611; 0 18792 TABLE DATA public merchant_accounts superu
+5617; 0 18990 TABLE DATA public merchant_billable_event_fee_types superu
+5616; 0 18938 TABLE DATA public merchant_billable_events superu
+5614; 0 18897 TABLE DATA public merchant_billing_accounts superu
+5615; 0 18914 TABLE DATA public merchant_billing_ledger_entries superu
+5585; 0 18195 TABLE DATA public merchant_contacts superu
+5584; 0 18176 TABLE DATA public merchant_domains superu
+5618; 0 19008 TABLE DATA public merchant_fee_calculations superu
+5620; 0 19085 TABLE DATA public merchant_fee_reversals superu
+5578; 0 18064 TABLE DATA public merchant_fee_types superu
+5596; 0 18438 TABLE DATA public merchant_fee_waivers superu
+5576; 0 18012 TABLE DATA public merchant_future_offering_billing_periods superu
+5587; 0 18232 TABLE DATA public merchant_future_offering_engagement_action_groups superu
+5589; 0 18269 TABLE DATA public merchant_future_offering_engagement_options superu
+5575; 0 17987 TABLE DATA public merchant_future_offering_service_periods superu
+5574; 0 17949 TABLE DATA public merchant_future_offering_service_terms superu
+5573; 0 17912 TABLE DATA public merchant_future_offerings superu
+5586; 0 18212 TABLE DATA public merchant_future_offerings_assets superu
+5590; 0 18300 TABLE DATA public merchant_future_offerings_events superu
+5623; 0 19187 TABLE DATA public merchant_invoice_items superu
+5622; 0 19140 TABLE DATA public merchant_invoices superu
+5621; 0 19114 TABLE DATA public merchant_payment_methods superu
+5624; 0 19215 TABLE DATA public merchant_payments superu
+5577; 0 18036 TABLE DATA public merchant_platform_credit_accounts superu
+5619; 0 19057 TABLE DATA public merchant_platform_credit_applications superu
+5579; 0 18079 TABLE DATA public merchant_platform_credit_eligible_fee_types superu
+5613; 0 18863 TABLE DATA public merchant_program_fee_schedules superu
+5612; 0 18819 TABLE DATA public merchant_registrations superu
+5582; 0 18138 TABLE DATA public merchant_trust_events superu
+5583; 0 18157 TABLE DATA public merchant_trust_notes superu
+5580; 0 18095 TABLE DATA public merchant_trust_profiles superu
+5581; 0 18118 TABLE DATA public merchant_verifications superu
+5569; 0 17850 TABLE DATA public merchants superu
+5550; 0 17381 TABLE DATA public notification_channels superu
+5549; 0 17367 TABLE DATA public notification_types superu
+5553; 0 17449 TABLE DATA public oauth_login_states superu
+5625; 0 19251 TABLE DATA public outbox_events superu
+5610; 0 18774 TABLE DATA public password_resets superu
+5558; 0 17548 TABLE DATA public permissions superu
+5562; 0 17623 TABLE DATA public platform_bootstrap_claims superu
+5563; 0 17645 TABLE DATA public platform_installation superu
+5566; 0 17793 TABLE DATA public platform_setting_history superu
+5565; 0 17766 TABLE DATA public platform_settings superu
+5555; 0 17489 TABLE DATA public refresh_tokens superu
+5559; 0 17560 TABLE DATA public role_permissions superu
+5540; 0 17193 TABLE DATA public roles superu
+5626; 0 19314 TABLE DATA public root_co_holder superu
+5632; 0 19454 TABLE DATA public root_consultant_grants superu
+5630; 0 19399 TABLE DATA public root_continuity_events superu
+5629; 0 19380 TABLE DATA public root_honorary_standing superu
+5560; 0 17575 TABLE DATA public root_succession_events superu
+5628; 0 19356 TABLE DATA public root_succession_proposals superu
+5627; 0 19335 TABLE DATA public root_successor_designations superu
+5561; 0 17603 TABLE DATA public root_super_admin superu
+5631; 0 19422 TABLE DATA public root_transfer_evidence superu
+5641; 0 20031 TABLE DATA public signal_watch_commands superu
+5567; 0 17815 TABLE DATA public site_identity superu
+5568; 0 17829 TABLE DATA public site_identity_history superu
+5633; 0 19516 TABLE DATA public site_maintenance_state superu
+5634; 0 19530 TABLE DATA public site_maintenance_transitions superu
+5547; 0 17328 TABLE DATA public social_platforms superu
+5552; 0 17425 TABLE DATA public user_external_identities superu
+5592; 0 18352 TABLE DATA public user_future_offering_engagement_action_selections superu
+5593; 0 18377 TABLE DATA public user_future_offering_engagement_events superu
+5595; 0 18416 TABLE DATA public user_future_offering_engagement_submission_items superu
+5594; 0 18394 TABLE DATA public user_future_offering_engagement_submissions superu
+5591; 0 18321 TABLE DATA public user_future_offering_engagements superu
+5609; 0 18753 TABLE DATA public user_notification_channels superu
+5551; 0 17395 TABLE DATA public user_notification_preferences superu
+5608; 0 18729 TABLE DATA public user_notifications superu
+5546; 0 17308 TABLE DATA public user_profile_moderation_logs superu
+5543; 0 17252 TABLE DATA public user_profile_private_identities superu
+5548; 0 17342 TABLE DATA public user_profile_social_links superu
+5542; 0 17229 TABLE DATA public user_profiles superu
+5557; 0 17521 TABLE DATA public user_role_assignments superu
+5541; 0 17211 TABLE DATA public users superu
+5652; 0 0 SEQUENCE SET public signal_watch_commands_sequence_seq superu
+4924; 2606 18619 CONSTRAINT public actions actions_name_key superu
+4926; 2606 18617 CONSTRAINT public actions actions_pkey superu
+4715; 2606 17478 CONSTRAINT public activation_tokens activation_tokens_pkey superu
+4717; 2606 17482 CONSTRAINT public activation_tokens activation_tokens_token_hash_key superu
+4719; 2606 17480 CONSTRAINT public activation_tokens activation_tokens_user_id_key superu
+4762; 2606 17713 CONSTRAINT public administrative_appointments administrative_appointments_pkey superu
+4928; 2606 18626 CONSTRAINT public audit_logs audit_logs_pkey superu
+4950; 2606 18702 CONSTRAINT public audit_logs_default audit_logs_default_pkey superu
+4935; 2606 18648 CONSTRAINT public audit_logs_y2025 audit_logs_y2025_pkey superu
+4940; 2606 18666 CONSTRAINT public audit_logs_y2026 audit_logs_y2026_pkey superu
+4945; 2606 18684 CONSTRAINT public audit_logs_y2027 audit_logs_y2027_pkey superu
+4727; 2606 17513 CONSTRAINT public auth_token_blacklist auth_token_blacklist_pkey superu
+4796; 2606 17907 CONSTRAINT public catalog_installations catalog_installations_pkey superu
+4789; 2606 17886 CONSTRAINT public categories categories_pkey superu
+4791; 2606 17888 CONSTRAINT public categories categories_slug_key superu
+4916; 2606 18577 CONSTRAINT public commerce_route_events commerce_route_events_pkey superu
+4910; 2606 18551 CONSTRAINT public commerce_routes commerce_routes_pkey superu
+4912; 2606 18553 CONSTRAINT public commerce_routes commerce_routes_route_token_hash_key superu
+4784; 2606 17872 CONSTRAINT public departments departments_pkey superu
+4786; 2606 17874 CONSTRAINT public departments departments_slug_key superu
+4864; 2606 18266 CONSTRAINT public engagement_actions engagement_actions_pkey superu
+4920; 2606 18607 CONSTRAINT public entity_types entity_types_name_key superu
+4922; 2606 18605 CONSTRAINT public entity_types entity_types_pkey superu
+4822; 2606 18022 CONSTRAINT public merchant_future_offering_billing_periods excl_merchant_future_offering_billing_periods_no_overlap superu
+4813; 2606 17997 CONSTRAINT public merchant_future_offering_service_periods excl_merchant_future_offering_service_periods_no_overlap superu
+4982; 2606 18889 CONSTRAINT public merchant_program_fee_schedules excl_merchant_program_fee_schedules_active_window superu
+5105; 2606 19651 CONSTRAINT public future_offering_beta_capacity future_offering_beta_capacity_pkey superu
+5095; 2606 19597 CONSTRAINT public future_offering_media future_offering_media_pkey superu
+5099; 2606 19618 CONSTRAINT public future_offering_media_variants future_offering_media_variants_object_id_key superu
+5101; 2606 19616 CONSTRAINT public future_offering_media_variants future_offering_media_variants_pkey superu
+5103; 2606 19640 CONSTRAINT public future_offering_publication future_offering_publication_pkey superu
+5091; 2606 19574 CONSTRAINT public future_offering_revisions future_offering_revisions_future_offering_id_version_key superu
+5093; 2606 19572 CONSTRAINT public future_offering_revisions future_offering_revisions_pkey superu
+4907; 2606 18528 CONSTRAINT public future_offering_risk_flags future_offering_risk_flags_pkey superu
+4905; 2606 18506 CONSTRAINT public future_offering_trust_review_decisions future_offering_trust_review_decisions_pkey superu
+4902; 2606 18480 CONSTRAINT public future_offering_trust_reviews future_offering_trust_reviews_pkey superu
+4670; 2606 17279 CONSTRAINT public media_objects media_objects_pkey superu
+4970; 2606 18803 CONSTRAINT public merchant_accounts merchant_accounts_pkey superu
+5004; 2606 19000 CONSTRAINT public merchant_billable_event_fee_types merchant_billable_event_fee_types_pkey superu
+4999; 2606 18956 CONSTRAINT public merchant_billable_events merchant_billable_events_pkey superu
+4989; 2606 18907 CONSTRAINT public merchant_billing_accounts merchant_billing_accounts_pkey superu
+4993; 2606 18927 CONSTRAINT public merchant_billing_ledger_entries merchant_billing_ledger_entries_pkey superu
+4854; 2606 18206 CONSTRAINT public merchant_contacts merchant_contacts_pkey superu
+4850; 2606 18189 CONSTRAINT public merchant_domains merchant_domains_merchant_id_domain_key superu
+4852; 2606 18187 CONSTRAINT public merchant_domains merchant_domains_pkey superu
+5013; 2606 19031 CONSTRAINT public merchant_fee_calculations merchant_fee_calculations_pkey superu
+5024; 2606 19094 CONSTRAINT public merchant_fee_reversals merchant_fee_reversals_pkey superu
+5026; 2606 19096 CONSTRAINT public merchant_fee_reversals merchant_fee_reversals_reversal_fee_calculation_id_key superu
+4834; 2606 18078 CONSTRAINT public merchant_fee_types merchant_fee_types_code_key superu
+4836; 2606 18076 CONSTRAINT public merchant_fee_types merchant_fee_types_pkey superu
+4900; 2606 18455 CONSTRAINT public merchant_fee_waivers merchant_fee_waivers_pkey superu
+4826; 2606 18020 CONSTRAINT public merchant_future_offering_billing_periods merchant_future_offering_billing_periods_pkey superu
+4860; 2606 18245 CONSTRAINT public merchant_future_offering_engagement_action_groups merchant_future_offering_engagement_action_groups_pkey superu
+4869; 2606 18281 CONSTRAINT public merchant_future_offering_engagement_options merchant_future_offering_engagement_options_pkey superu
+4819; 2606 17995 CONSTRAINT public merchant_future_offering_service_periods merchant_future_offering_service_periods_pkey superu
+4806; 2606 17968 CONSTRAINT public merchant_future_offering_service_terms merchant_future_offering_service_terms_pkey superu
+4857; 2606 18225 CONSTRAINT public merchant_future_offerings_assets merchant_future_offerings_assets_pkey superu
+4874; 2606 18309 CONSTRAINT public merchant_future_offerings_events merchant_future_offerings_events_pkey superu
+4803; 2606 17934 CONSTRAINT public merchant_future_offerings merchant_future_offerings_pkey superu
+5042; 2606 19201 CONSTRAINT public merchant_invoice_items merchant_invoice_items_pkey superu
+5037; 2606 19172 CONSTRAINT public merchant_invoices merchant_invoices_invoice_number_key superu
+5039; 2606 19170 CONSTRAINT public merchant_invoices merchant_invoices_pkey superu
+5030; 2606 19131 CONSTRAINT public merchant_payment_methods merchant_payment_methods_pkey superu
+5048; 2606 19233 CONSTRAINT public merchant_payments merchant_payments_pkey superu
+4832; 2606 18055 CONSTRAINT public merchant_platform_credit_accounts merchant_platform_credit_accounts_pkey superu
+5018; 2606 19067 CONSTRAINT public merchant_platform_credit_applications merchant_platform_credit_applications_account_fee_uniq superu
+5020; 2606 19065 CONSTRAINT public merchant_platform_credit_applications merchant_platform_credit_applications_pkey superu
+4838; 2606 18084 CONSTRAINT public merchant_platform_credit_eligible_fee_types merchant_platform_credit_eligible_fee_types_pkey superu
+4986; 2606 18887 CONSTRAINT public merchant_program_fee_schedules merchant_program_fee_schedules_pkey superu
+4976; 2606 18846 CONSTRAINT public merchant_registrations merchant_registrations_pkey superu
+4846; 2606 18146 CONSTRAINT public merchant_trust_events merchant_trust_events_pkey superu
+4848; 2606 18165 CONSTRAINT public merchant_trust_notes merchant_trust_notes_pkey superu
+4840; 2606 18107 CONSTRAINT public merchant_trust_profiles merchant_trust_profiles_pkey superu
+4842; 2606 18132 CONSTRAINT public merchant_verifications merchant_verifications_merchant_id_verification_type_key superu
+4844; 2606 18130 CONSTRAINT public merchant_verifications merchant_verifications_pkey superu
+4780; 2606 17859 CONSTRAINT public merchants merchants_pkey superu
+4695; 2606 17394 CONSTRAINT public notification_channels notification_channels_channel_key superu
+4697; 2606 17392 CONSTRAINT public notification_channels notification_channels_pkey superu
+4691; 2606 17378 CONSTRAINT public notification_types notification_types_pkey superu
+4693; 2606 17380 CONSTRAINT public notification_types notification_types_type_key superu
+4711; 2606 17459 CONSTRAINT public oauth_login_states oauth_login_states_pkey superu
+4713; 2606 17461 CONSTRAINT public oauth_login_states oauth_login_states_state_hash_key superu
+5052; 2606 19269 CONSTRAINT public outbox_events outbox_events_pkey superu
+4963; 2606 18782 CONSTRAINT public password_resets password_resets_pkey superu
+4736; 2606 17559 CONSTRAINT public permissions permissions_name_key superu
+4738; 2606 17557 CONSTRAINT public permissions permissions_pkey superu
+4675; 2606 17300 CONSTRAINT public global_handles pk_global_handles superu
+4752; 2606 17637 CONSTRAINT public platform_bootstrap_claims platform_bootstrap_claims_pkey superu
+4756; 2606 17664 CONSTRAINT public platform_installation platform_installation_bootstrap_claim_id_key superu
+4758; 2606 17662 CONSTRAINT public platform_installation platform_installation_installation_id_key superu
+4760; 2606 17660 CONSTRAINT public platform_installation platform_installation_pkey superu
+4772; 2606 17801 CONSTRAINT public platform_setting_history platform_setting_history_pkey superu
+4766; 2606 17779 CONSTRAINT public platform_settings platform_settings_pkey superu
+4768; 2606 17781 CONSTRAINT public platform_settings platform_settings_setting_key_key superu
+4723; 2606 17497 CONSTRAINT public refresh_tokens refresh_tokens_pkey superu
+4725; 2606 17499 CONSTRAINT public refresh_tokens refresh_tokens_token_hash_key superu
+4740; 2606 17564 CONSTRAINT public role_permissions role_permissions_pkey superu
+4647; 2606 17209 CONSTRAINT public roles roles_name_key superu
+4649; 2606 17207 CONSTRAINT public roles roles_pkey superu
+5056; 2606 19322 CONSTRAINT public root_co_holder root_co_holder_pkey superu
+5058; 2606 19324 CONSTRAINT public root_co_holder root_co_holder_user_id_key superu
+5081; 2606 19466 CONSTRAINT public root_consultant_grants root_consultant_grants_pkey superu
+5071; 2606 19409 CONSTRAINT public root_continuity_events root_continuity_events_pkey superu
+5073; 2606 19411 CONSTRAINT public root_continuity_events root_continuity_events_transaction_id_key superu
+5067; 2606 19386 CONSTRAINT public root_honorary_standing root_honorary_standing_pkey superu
+5069; 2606 19388 CONSTRAINT public root_honorary_standing root_honorary_standing_succession_generation_key superu
+4742; 2606 17588 CONSTRAINT public root_succession_events root_succession_events_pkey superu
+4744; 2606 17590 CONSTRAINT public root_succession_events root_succession_events_succession_generation_key superu
+5064; 2606 19368 CONSTRAINT public root_succession_proposals root_succession_proposals_pkey superu
+5060; 2606 19342 CONSTRAINT public root_successor_designations root_successor_designations_pkey superu
+5062; 2606 19344 CONSTRAINT public root_successor_designations root_successor_designations_rank_key superu
+4748; 2606 17610 CONSTRAINT public root_super_admin root_super_admin_pkey superu
+4750; 2606 17612 CONSTRAINT public root_super_admin root_super_admin_user_id_key superu
+5075; 2606 19436 CONSTRAINT public root_transfer_evidence root_transfer_evidence_ceremony_id_key superu
+5077; 2606 19434 CONSTRAINT public root_transfer_evidence root_transfer_evidence_pkey superu
+5079; 2606 19438 CONSTRAINT public root_transfer_evidence root_transfer_evidence_proposal_id_key superu
+5108; 2606 20036 CONSTRAINT public signal_watch_commands signal_watch_commands_pkey superu
+5110; 2606 20038 CONSTRAINT public signal_watch_commands signal_watch_commands_user_id_future_offering_id_command_id_key superu
+4776; 2606 17843 CONSTRAINT public site_identity_history site_identity_history_pkey superu
+4778; 2606 17845 CONSTRAINT public site_identity_history site_identity_history_version_key superu
+4774; 2606 17828 CONSTRAINT public site_identity site_identity_pkey superu
+5083; 2606 19529 CONSTRAINT public site_maintenance_state site_maintenance_state_pkey superu
+5085; 2606 19545 CONSTRAINT public site_maintenance_transitions site_maintenance_transitions_pkey superu
+5087; 2606 19549 CONSTRAINT public site_maintenance_transitions site_maintenance_transitions_transaction_id_key superu
+5089; 2606 19547 CONSTRAINT public site_maintenance_transitions site_maintenance_transitions_version_key superu
+4682; 2606 17341 CONSTRAINT public social_platforms social_platforms_name_key superu
+4684; 2606 17339 CONSTRAINT public social_platforms social_platforms_pkey superu
+5006; 2606 19002 CONSTRAINT public merchant_billable_event_fee_types uq_merchant_billable_event_fee_types_event_type superu
+4862; 2606 18247 CONSTRAINT public merchant_future_offering_engagement_action_groups uq_merchant_future_offering_engagement_action_groups_identity superu
+4808; 2606 17970 CONSTRAINT public merchant_future_offering_service_terms uq_merchant_future_offering_service_terms_identity superu
+5044; 2606 19203 CONSTRAINT public merchant_invoice_items uq_merchant_invoice_items_fee_calculation superu
+4895; 2606 18425 CONSTRAINT public user_future_offering_engagement_submission_items uq_user_future_offering_engagement_submission_items_option superu
+4704; 2606 17439 CONSTRAINT public user_external_identities user_external_identities_pkey superu
+4706; 2606 17441 CONSTRAINT public user_external_identities user_external_identities_provider_provider_subject_key superu
+4882; 2606 18361 CONSTRAINT public user_future_offering_engagement_action_selections user_future_offering_engagement_action_selections_pkey superu
+4887; 2606 18387 CONSTRAINT public user_future_offering_engagement_events user_future_offering_engagement_events_pkey superu
+4897; 2606 18423 CONSTRAINT public user_future_offering_engagement_submission_items user_future_offering_engagement_submission_items_pkey superu
+4891; 2606 18408 CONSTRAINT public user_future_offering_engagement_submissions user_future_offering_engagement_submissions_pkey superu
+4878; 2606 18338 CONSTRAINT public user_future_offering_engagements user_future_offering_engagements_pkey superu
+4958; 2606 18758 CONSTRAINT public user_notification_channels user_notification_channels_pkey superu
+4960; 2606 18760 CONSTRAINT public user_notification_channels user_notification_channels_user_notification_id_channel_id_key superu
+4699; 2606 17407 CONSTRAINT public user_notification_preferences user_notification_preferences_pkey superu
+4701; 2606 17409 CONSTRAINT public user_notification_preferences user_notification_preferences_user_id_notification_type_id__key superu
+4956; 2606 18737 CONSTRAINT public user_notifications user_notifications_pkey superu
+4680; 2606 17317 CONSTRAINT public user_profile_moderation_logs user_profile_moderation_logs_pkey superu
+4667; 2606 17261 CONSTRAINT public user_profile_private_identities user_profile_private_identities_pkey superu
+4686; 2606 17353 CONSTRAINT public user_profile_social_links user_profile_social_links_pkey superu
+4688; 2606 17355 CONSTRAINT public user_profile_social_links user_profile_social_links_user_id_platform_id_url_key superu
+4663; 2606 17244 CONSTRAINT public user_profiles user_profiles_pkey superu
+4665; 2606 17246 CONSTRAINT public user_profiles user_profiles_user_handle_key superu
+4731; 2606 17529 CONSTRAINT public user_role_assignments user_role_assignments_pkey superu
+4733; 2606 17531 CONSTRAINT public user_role_assignments user_role_assignments_user_id_role_id_key superu
+4651; 2606 17228 CONSTRAINT public users users_email_key superu
+4653; 2606 17226 CONSTRAINT public users users_facebook_id_key superu
+4655; 2606 17224 CONSTRAINT public users users_google_id_key superu
+4657; 2606 17222 CONSTRAINT public users users_pkey superu
+4866; 2606 18268 CONSTRAINT public engagement_actions ux_engagement_actions_code superu
+4677; 2606 17302 CONSTRAINT public global_handles ux_global_handles_entity superu
+4972; 2606 18805 CONSTRAINT public merchant_accounts ux_merchant_accounts_merchant_id superu
+4974; 2606 18807 CONSTRAINT public merchant_accounts ux_merchant_accounts_principal_user_id superu
+4871; 2606 18283 CONSTRAINT public merchant_future_offering_engagement_options ux_merchant_future_offering_engagement_options_action superu
+4978; 2606 18850 CONSTRAINT public merchant_registrations ux_merchant_registrations_merchant_id superu
+4980; 2606 18848 CONSTRAINT public merchant_registrations ux_merchant_registrations_principal_user_id superu
+4782; 2606 17861 CONSTRAINT public merchants ux_merchants_name superu
+5054; 2606 19271 CONSTRAINT public outbox_events ux_outbox_events_idempotency_key superu
+4966; 2606 18784 CONSTRAINT public password_resets ux_password_resets_user_id superu
+4746; 2606 17592 CONSTRAINT public root_succession_events ux_root_succession_generation_successor superu
+4884; 2606 18363 CONSTRAINT public user_future_offering_engagement_action_selections ux_user_future_offering_engagement_action_selection superu
+4929; 1259 18714 INDEX public idx_audit_logs_entity superu
+4947; 1259 18718 INDEX public audit_logs_default_entity_type_id_entity_id_idx superu
+4930; 1259 18724 INDEX public idx_audit_logs_timestamp superu
+4948; 1259 18728 INDEX public audit_logs_default_occurred_at_entity_type_id_idx superu
+4931; 1259 18719 INDEX public idx_audit_logs_user superu
+4951; 1259 18723 INDEX public audit_logs_default_user_id_idx superu
+4932; 1259 18715 INDEX public audit_logs_y2025_entity_type_id_entity_id_idx superu
+4933; 1259 18725 INDEX public audit_logs_y2025_occurred_at_entity_type_id_idx superu
+4936; 1259 18720 INDEX public audit_logs_y2025_user_id_idx superu
+4937; 1259 18716 INDEX public audit_logs_y2026_entity_type_id_entity_id_idx superu
+4938; 1259 18726 INDEX public audit_logs_y2026_occurred_at_entity_type_id_idx superu
+4941; 1259 18721 INDEX public audit_logs_y2026_user_id_idx superu
+4942; 1259 18717 INDEX public audit_logs_y2027_entity_type_id_entity_id_idx superu
+4943; 1259 18727 INDEX public audit_logs_y2027_occurred_at_entity_type_id_idx superu
+4946; 1259 18722 INDEX public audit_logs_y2027_user_id_idx superu
+4720; 1259 17488 INDEX public idx_activation_tokens_expires_at superu
+4763; 1259 17729 INDEX public idx_administrative_appointments_status_level superu
+4728; 1259 17520 INDEX public idx_auth_token_blacklist_revoked_at superu
+4729; 1259 17519 INDEX public idx_auth_token_blacklist_user_id superu
+4792; 1259 17911 INDEX public idx_categories_deleted_at superu
+4793; 1259 17910 INDEX public idx_categories_department_id superu
+4794; 1259 17909 INDEX public idx_categories_parent_id superu
+4917; 1259 18594 INDEX public idx_commerce_route_events_future_offering_clicked superu
+4918; 1259 18593 INDEX public idx_commerce_route_events_route_clicked superu
+4913; 1259 18564 INDEX public idx_commerce_routes_future_offering superu
+4914; 1259 18565 INDEX public idx_commerce_routes_merchant superu
+4787; 1259 17908 INDEX public idx_departments_deleted_at superu
+4797; 1259 19583 INDEX public idx_future_offering_category_discovery superu
+4908; 1259 18539 INDEX public idx_future_offering_risk_flags_future_offering superu
+4903; 1259 18496 INDEX public idx_future_offering_trust_reviews_future_offering superu
+4672; 1259 17305 INDEX public idx_global_handles_entity_id superu
+4673; 1259 17304 INDEX public idx_global_handles_entity_type superu
+4967; 1259 18818 INDEX public idx_merchant_accounts_principal_active superu
+4968; 1259 19080 INDEX public idx_merchant_accounts_status superu
+4994; 1259 18987 INDEX public idx_merchant_billable_events_future_offering_occurred superu
+4995; 1259 18985 INDEX public idx_merchant_billable_events_merchant_occurred superu
+4996; 1259 19083 INDEX public idx_merchant_billable_events_merchant_status superu
+4997; 1259 18986 INDEX public idx_merchant_billable_events_merchant_status_occurred superu
+4987; 1259 18913 INDEX public idx_merchant_billing_accounts_status_created superu
+4990; 1259 19081 INDEX public idx_merchant_billing_ledger_entries_merchant superu
+4991; 1259 19082 INDEX public idx_merchant_billing_ledger_entries_reference superu
+5007; 1259 19055 INDEX public idx_merchant_fee_calculations_billable_event_timeline superu
+5008; 1259 19056 INDEX public idx_merchant_fee_calculations_fee_schedule superu
+5009; 1259 19084 INDEX public idx_merchant_fee_calculations_merchant_status superu
+5010; 1259 19054 INDEX public idx_merchant_fee_calculations_merchant_status_timeline superu
+5011; 1259 19053 INDEX public idx_merchant_fee_calculations_merchant_timeline superu
+5021; 1259 19112 INDEX public idx_merchant_fee_reversals_merchant superu
+5022; 1259 19113 INDEX public idx_merchant_fee_reversals_original superu
+4898; 1259 18466 INDEX public idx_merchant_fee_waivers_merchant_active superu
+4823; 1259 18030 INDEX public idx_merchant_future_offering_billing_periods_fo_timeline superu
+4824; 1259 18029 INDEX public idx_merchant_future_offering_billing_periods_term_timeline superu
+4858; 1259 18253 INDEX public idx_merchant_future_offering_engagement_action_groups_active superu
+4867; 1259 18299 INDEX public idx_merchant_future_offering_engagement_options_active superu
+4814; 1259 18005 INDEX public idx_merchant_future_offering_service_periods_fo_timeline superu
+4815; 1259 18007 INDEX public idx_merchant_future_offering_service_periods_fo_window superu
+4816; 1259 18006 INDEX public idx_merchant_future_offering_service_periods_term_sequence superu
+4817; 1259 18004 INDEX public idx_merchant_future_offering_service_periods_term_timeline superu
+4804; 1259 17984 INDEX public idx_merchant_future_offering_service_terms_timeline superu
+4855; 1259 18231 INDEX public idx_merchant_future_offerings_assets_future_offering superu
+4798; 1259 17947 INDEX public idx_merchant_future_offerings_category_status superu
+4872; 1259 18320 INDEX public idx_merchant_future_offerings_events_future_offering superu
+4799; 1259 17945 INDEX public idx_merchant_future_offerings_merchant_status_updated superu
+4800; 1259 17946 INDEX public idx_merchant_future_offerings_merchant_updated superu
+4801; 1259 17948 INDEX public idx_merchant_future_offerings_published superu
+5040; 1259 19214 INDEX public idx_merchant_invoice_items_invoice superu
+5032; 1259 19186 INDEX public idx_merchant_invoices_due superu
+5033; 1259 19183 INDEX public idx_merchant_invoices_merchant_created superu
+5034; 1259 19184 INDEX public idx_merchant_invoices_merchant_future_offering_created superu
+5035; 1259 19185 INDEX public idx_merchant_invoices_merchant_status superu
+5027; 1259 19138 INDEX public idx_merchant_payment_methods_merchant superu
+5028; 1259 19139 INDEX public idx_merchant_payment_methods_merchant_status superu
+5045; 1259 19250 INDEX public idx_merchant_payments_invoice superu
+5046; 1259 19249 INDEX public idx_merchant_payments_merchant_status superu
+4828; 1259 18063 INDEX public idx_merchant_platform_credit_accounts_active_expiration superu
+4829; 1259 18061 INDEX public idx_merchant_platform_credit_accounts_merchant_created superu
+4830; 1259 18062 INDEX public idx_merchant_platform_credit_accounts_usable superu
+5015; 1259 19078 INDEX public idx_merchant_platform_credit_applications_credit superu
+5016; 1259 19079 INDEX public idx_merchant_platform_credit_applications_fee superu
+4983; 1259 18896 INDEX public idx_merchant_program_fee_schedules_effective superu
+4984; 1259 18895 INDEX public idx_merchant_program_fee_schedules_lookup superu
+4708; 1259 17463 INDEX public idx_oauth_login_states_consumable superu
+4709; 1259 17462 INDEX public idx_oauth_login_states_expires_at superu
+5049; 1259 19273 INDEX public idx_outbox_events_aggregate_timeline superu
+5050; 1259 19272 INDEX public idx_outbox_events_publishable superu
+4961; 1259 18791 INDEX public idx_password_resets_expires_at superu
+4769; 1259 17813 INDEX public idx_platform_setting_history_key superu
+4770; 1259 17812 INDEX public idx_platform_setting_history_setting superu
+4764; 1259 17792 INDEX public idx_platform_settings_active_key superu
+4721; 1259 17505 INDEX public idx_refresh_tokens_user_id superu
+4645; 1259 17210 INDEX public idx_roles_active_not_deleted superu
+5106; 1259 20049 INDEX public idx_signal_watch_event_offering superu
+4702; 1259 17448 INDEX public idx_user_external_identities_user_id superu
+4880; 1259 18374 INDEX public idx_user_future_offering_engagement_action_selections_option superu
+4885; 1259 18393 INDEX public idx_user_future_offering_engagement_events_engagement superu
+4892; 1259 18437 INDEX public idx_user_future_offering_engagement_submission_items_option superu
+4893; 1259 18436 INDEX public idx_user_future_offering_engagement_submission_items_submission superu
+4888; 1259 18414 INDEX public idx_user_future_offering_engagement_submissions_engagement superu
+4889; 1259 18415 INDEX public idx_user_future_offering_engagement_submissions_pending superu
+4875; 1259 18351 INDEX public idx_user_future_offering_engagements_fo_active superu
+4876; 1259 18350 INDEX public idx_user_future_offering_engagements_user_active superu
+4952; 1259 18772 INDEX public idx_user_notifications_future_offering_id superu
+4953; 1259 18773 INDEX public idx_user_notifications_type_id superu
+4954; 1259 18771 INDEX public idx_user_notifications_user_id superu
+4658; 1259 17288 INDEX public idx_user_profiles_active_handle superu
+4659; 1259 17289 INDEX public idx_user_profiles_active_updated_at superu
+4660; 1259 17287 INDEX public idx_user_profiles_phone superu
+4661; 1259 17290 INDEX public idx_user_profiles_search superu
+5096; 1259 19630 INDEX public ix_future_offering_media_order superu
+4668; 1259 17286 INDEX public ix_media_objects_cleanup superu
+5000; 1259 18983 INDEX public uq_merchant_billable_events_billing_period superu
+5001; 1259 18984 INDEX public uq_merchant_billable_events_engagement_event superu
+5002; 1259 18982 INDEX public uq_merchant_billable_events_future_offering_event superu
+5014; 1259 19052 INDEX public uq_merchant_fee_calculations_billable_event_fee_type_active superu
+5097; 1259 19629 INDEX public ux_future_offering_main_image superu
+4678; 1259 17303 INDEX public ux_global_handles_namespace superu
+4671; 1259 17285 INDEX public ux_media_objects_active_owner_purpose superu
+4827; 1259 18028 INDEX public ux_merchant_future_offering_billing_periods_term_number superu
+4820; 1259 18003 INDEX public ux_merchant_future_offering_service_periods_term_number superu
+4809; 1259 17982 INDEX public ux_merchant_future_offering_service_terms_one_established superu
+4810; 1259 17981 INDEX public ux_merchant_future_offering_service_terms_one_proposed superu
+4811; 1259 17983 INDEX public ux_merchant_future_offering_service_terms_supersedes superu
+5031; 1259 19137 INDEX public ux_merchant_payment_methods_default superu
+4964; 1259 18790 INDEX public ux_password_resets_token_hash superu
+4753; 1259 17644 INDEX public ux_platform_bootstrap_claims_credential superu
+4754; 1259 17643 INDEX public ux_platform_bootstrap_claims_single_pending superu
+5065; 1259 19379 INDEX public ux_root_pending_proposal superu
+4707; 1259 17447 INDEX public ux_user_external_identities_active_user_provider superu
+4879; 1259 18349 INDEX public ux_user_future_offering_engagements_active_user_fo superu
+4689; 1259 17366 INDEX public ux_user_profile_social_links_primary superu
+4734; 1259 17547 INDEX public ux_user_role_assignments_primary_role superu
+5123; 0 0 INDEX ATTACH public audit_logs_default_entity_type_id_entity_id_idx superu
+5124; 0 0 INDEX ATTACH public audit_logs_default_occurred_at_entity_type_id_idx superu
+5125; 0 0 INDEX ATTACH public audit_logs_default_pkey superu
+5126; 0 0 INDEX ATTACH public audit_logs_default_user_id_idx superu
+5111; 0 0 INDEX ATTACH public audit_logs_y2025_entity_type_id_entity_id_idx superu
+5112; 0 0 INDEX ATTACH public audit_logs_y2025_occurred_at_entity_type_id_idx superu
+5113; 0 0 INDEX ATTACH public audit_logs_y2025_pkey superu
+5114; 0 0 INDEX ATTACH public audit_logs_y2025_user_id_idx superu
+5115; 0 0 INDEX ATTACH public audit_logs_y2026_entity_type_id_entity_id_idx superu
+5116; 0 0 INDEX ATTACH public audit_logs_y2026_occurred_at_entity_type_id_idx superu
+5117; 0 0 INDEX ATTACH public audit_logs_y2026_pkey superu
+5118; 0 0 INDEX ATTACH public audit_logs_y2026_user_id_idx superu
+5119; 0 0 INDEX ATTACH public audit_logs_y2027_entity_type_id_entity_id_idx superu
+5120; 0 0 INDEX ATTACH public audit_logs_y2027_occurred_at_entity_type_id_idx superu
+5121; 0 0 INDEX ATTACH public audit_logs_y2027_pkey superu
+5122; 0 0 INDEX ATTACH public audit_logs_y2027_user_id_idx superu
+5343; 2620 20140 TRIGGER public user_future_offering_engagements aa_lock_offering_before_engagement superu
+5346; 2620 20139 TRIGGER public user_future_offering_engagement_action_selections aa_lock_offering_before_selection superu
+5310; 2620 19997 TRIGGER public platform_bootstrap_claims assert_installation_consistency superu
+5313; 2620 19991 TRIGGER public platform_installation assert_installation_consistency superu
+5299; 2620 19995 TRIGGER public root_succession_events assert_installation_consistency superu
+5304; 2620 19993 TRIGGER public root_super_admin assert_installation_consistency superu
+5390; 2620 20134 TRIGGER public site_maintenance_transitions assert_maintenance_evidence superu
+5387; 2620 20132 TRIGGER public site_maintenance_state assert_maintenance_state superu
+5344; 2620 20143 TRIGGER public user_future_offering_engagements assert_offering_beta_engagement superu
+5347; 2620 20141 TRIGGER public user_future_offering_engagement_action_selections assert_offering_beta_selection superu
+5366; 2620 20107 TRIGGER public root_co_holder assert_root_continuity superu
+5384; 2620 20115 TRIGGER public root_consultant_grants assert_root_continuity superu
+5378; 2620 20117 TRIGGER public root_continuity_events assert_root_continuity superu
+5375; 2620 20113 TRIGGER public root_honorary_standing assert_root_continuity superu
+5372; 2620 20111 TRIGGER public root_succession_proposals assert_root_continuity superu
+5369; 2620 20109 TRIGGER public root_successor_designations assert_root_continuity superu
+5381; 2620 20119 TRIGGER public root_transfer_evidence assert_root_continuity superu
+5300; 2620 20121 TRIGGER public root_succession_events assert_root_ledger_continuity superu
+5305; 2620 20123 TRIGGER public root_super_admin assert_root_transfer superu
+5275; 2620 20014 TRIGGER public users check_administrative_consistency_account superu
+5316; 2620 20012 TRIGGER public administrative_appointments check_administrative_consistency_appointment superu
+5290; 2620 20010 TRIGGER public user_role_assignments check_administrative_consistency_assignment superu
+5352; 2620 20051 TRIGGER public commerce_route_events enforce_commerce_route_event_integrity superu
+5350; 2620 20050 TRIGGER public commerce_routes enforce_commerce_route_future_offering_ownership superu
+5360; 2620 20053 TRIGGER public merchant_billable_events enforce_merchant_billable_event_source_identity_trigger superu
+5348; 2620 20029 TRIGGER public user_future_offering_engagement_action_selections enforce_user_engagement_action_selection_integrity superu
+5356; 2620 20052 TRIGGER public merchant_registrations guard_merchant_registration superu
+5280; 2620 19983 TRIGGER public user_profiles lowercase_user_handle_trigger superu
+5328; 2620 20023 TRIGGER public categories normalize_categories_slug_trigger superu
+5326; 2620 20022 TRIGGER public departments normalize_departments_slug_trigger superu
+5281; 2620 19984 TRIGGER public user_profiles prevent_reserved_handles_trigger superu
+5276; 2620 20016 TRIGGER public users protect_administrative_account_removal superu
+5379; 2620 20103 TRIGGER public root_continuity_events protect_continuity_evidence superu
+5382; 2620 20105 TRIGGER public root_transfer_evidence protect_continuity_evidence superu
+5380; 2620 20104 TRIGGER public root_continuity_events protect_continuity_evidence_truncate superu
+5383; 2620 20106 TRIGGER public root_transfer_evidence protect_continuity_evidence_truncate superu
+5367; 2620 20093 TRIGGER public root_co_holder protect_continuity_state superu
+5385; 2620 20101 TRIGGER public root_consultant_grants protect_continuity_state superu
+5376; 2620 20099 TRIGGER public root_honorary_standing protect_continuity_state superu
+5373; 2620 20097 TRIGGER public root_succession_proposals protect_continuity_state superu
+5370; 2620 20095 TRIGGER public root_successor_designations protect_continuity_state superu
+5368; 2620 20094 TRIGGER public root_co_holder protect_continuity_truncate superu
+5386; 2620 20102 TRIGGER public root_consultant_grants protect_continuity_truncate superu
+5377; 2620 20100 TRIGGER public root_honorary_standing protect_continuity_truncate superu
+5374; 2620 20098 TRIGGER public root_succession_proposals protect_continuity_truncate superu
+5371; 2620 20096 TRIGGER public root_successor_designations protect_continuity_truncate superu
+5393; 2620 20137 TRIGGER public future_offering_revisions protect_future_offering_revisions superu
+5394; 2620 20138 TRIGGER public future_offering_revisions protect_future_offering_revisions_truncate superu
+5273; 2620 20007 TRIGGER public roles protect_governance_roles superu
+5295; 2620 20009 TRIGGER public permissions protect_governing_permission_identity superu
+5391; 2620 20130 TRIGGER public site_maintenance_transitions protect_maintenance_evidence superu
+5392; 2620 20131 TRIGGER public site_maintenance_transitions protect_maintenance_evidence_truncate superu
+5388; 2620 20128 TRIGGER public site_maintenance_state protect_maintenance_state superu
+5389; 2620 20129 TRIGGER public site_maintenance_state protect_maintenance_state_truncate superu
+5311; 2620 19985 TRIGGER public platform_bootstrap_claims protect_platform_bootstrap_claim superu
+5312; 2620 19986 TRIGGER public platform_bootstrap_claims protect_platform_bootstrap_claim_truncate superu
+5314; 2620 19987 TRIGGER public platform_installation protect_platform_installation superu
+5315; 2620 19988 TRIGGER public platform_installation protect_platform_installation_truncate superu
+5317; 2620 20126 TRIGGER public administrative_appointments protect_root_continuity_subject superu
+5291; 2620 20127 TRIGGER public user_role_assignments protect_root_continuity_subject superu
+5277; 2620 20125 TRIGGER public users protect_root_continuity_subject superu
+5301; 2620 20002 TRIGGER public root_succession_events protect_root_succession_ledger superu
+5302; 2620 20003 TRIGGER public root_succession_events protect_root_succession_ledger_truncate superu
+5278; 2620 20004 TRIGGER public users protect_root_super_admin_account superu
+5318; 2620 20006 TRIGGER public administrative_appointments protect_root_super_admin_appointment superu
+5292; 2620 20005 TRIGGER public user_role_assignments protect_root_super_admin_role_assignment superu
+5306; 2620 19999 TRIGGER public root_super_admin protect_root_super_admin_row superu
+5307; 2620 20000 TRIGGER public root_super_admin protect_root_super_admin_truncate superu
+5323; 2620 20020 TRIGGER public site_identity_history protect_site_identity_history superu
+5324; 2620 20021 TRIGGER public site_identity_history protect_site_identity_history_truncate superu
+5297; 2620 20008 TRIGGER public role_permissions protect_super_admin_permissions superu
+5319; 2620 20017 TRIGGER public administrative_appointments refuse_governance_truncate superu
+5298; 2620 20019 TRIGGER public role_permissions refuse_governance_truncate superu
+5293; 2620 20018 TRIGGER public user_role_assignments refuse_governance_truncate superu
+5321; 2620 20136 TRIGGER public platform_settings refuse_maintenance_setting superu
+5303; 2620 19990 TRIGGER public root_succession_events require_installation_bootstrap_ceremony superu
+5308; 2620 19989 TRIGGER public root_super_admin require_installation_bootstrap_ceremony superu
+5353; 2620 20078 TRIGGER public actions set_updated_at_actions superu
+5289; 2620 20079 TRIGGER public activation_tokens set_updated_at_activation_tokens superu
+5320; 2620 20055 TRIGGER public administrative_appointments set_updated_at_administrative_appointments superu
+5329; 2620 20077 TRIGGER public categories set_updated_at_categories superu
+5351; 2620 20075 TRIGGER public commerce_routes set_updated_at_commerce_routes superu
+5327; 2620 20076 TRIGGER public departments set_updated_at_departments superu
+5349; 2620 20074 TRIGGER public future_offering_trust_reviews set_updated_at_future_offering_trust_reviews superu
+5355; 2620 20082 TRIGGER public merchant_accounts set_updated_at_merchant_accounts superu
+5361; 2620 20087 TRIGGER public merchant_billable_events set_updated_at_merchant_billable_events superu
+5359; 2620 20085 TRIGGER public merchant_billing_accounts set_updated_at_merchant_billing_accounts superu
+5340; 2620 20069 TRIGGER public merchant_contacts set_updated_at_merchant_contacts superu
+5339; 2620 20068 TRIGGER public merchant_domains set_updated_at_merchant_domains superu
+5362; 2620 20088 TRIGGER public merchant_fee_calculations set_updated_at_merchant_fee_calculations superu
+5342; 2620 20072 TRIGGER public merchant_future_offering_engagement_options set_updated_at_merchant_future_offering_engagement_options superu
+5330; 2620 20070 TRIGGER public merchant_future_offerings set_updated_at_merchant_future_offerings superu
+5341; 2620 20071 TRIGGER public merchant_future_offerings_assets set_updated_at_merchant_future_offerings_assets superu
+5364; 2620 20090 TRIGGER public merchant_invoices set_updated_at_merchant_invoices superu
+5363; 2620 20089 TRIGGER public merchant_payment_methods set_updated_at_merchant_payment_methods superu
+5365; 2620 20091 TRIGGER public merchant_payments set_updated_at_merchant_payments superu
+5336; 2620 20086 TRIGGER public merchant_platform_credit_accounts set_updated_at_merchant_platform_credit_accounts superu
+5358; 2620 20084 TRIGGER public merchant_program_fee_schedules set_updated_at_merchant_program_fee_schedules superu
+5357; 2620 20083 TRIGGER public merchant_registrations set_updated_at_merchant_registrations superu
+5337; 2620 20066 TRIGGER public merchant_trust_profiles set_updated_at_merchant_trust_profiles superu
+5338; 2620 20067 TRIGGER public merchant_verifications set_updated_at_merchant_verifications superu
+5325; 2620 20065 TRIGGER public merchants set_updated_at_merchants superu
+5286; 2620 20058 TRIGGER public notification_channels set_updated_at_notification_channels superu
+5285; 2620 20057 TRIGGER public notification_types set_updated_at_notification_types superu
+5296; 2620 20064 TRIGGER public permissions set_updated_at_permissions superu
+5322; 2620 20056 TRIGGER public platform_settings set_updated_at_platform_settings superu
+5274; 2620 20054 TRIGGER public roles set_updated_at_roles superu
+5283; 2620 20061 TRIGGER public social_platforms set_updated_at_social_platforms superu
+5288; 2620 20092 TRIGGER public user_external_identities set_updated_at_user_external_identities superu
+5345; 2620 20073 TRIGGER public user_future_offering_engagements set_updated_at_user_future_offering_engagements superu
+5287; 2620 20063 TRIGGER public user_notification_preferences set_updated_at_user_notification_preferences superu
+5354; 2620 20081 TRIGGER public user_notifications set_updated_at_user_notifications superu
+5284; 2620 20062 TRIGGER public user_profile_social_links set_updated_at_user_profile_social_links superu
+5282; 2620 20060 TRIGGER public user_profiles set_updated_at_user_profiles superu
+5294; 2620 20080 TRIGGER public user_role_assignments set_updated_at_user_role_assignments superu
+5279; 2620 20059 TRIGGER public users set_updated_at_users superu
+5334; 2620 20028 TRIGGER public merchant_future_offering_billing_periods trg_merchant_future_offering_billing_periods_enforce_immutabili superu
+5335; 2620 20027 TRIGGER public merchant_future_offering_billing_periods trg_merchant_future_offering_billing_periods_validate_insert superu
+5332; 2620 20026 TRIGGER public merchant_future_offering_service_periods trg_merchant_future_offering_service_periods_enforce_lifecycle superu
+5333; 2620 20025 TRIGGER public merchant_future_offering_service_periods trg_merchant_future_offering_service_periods_validate_insert superu
+5331; 2620 20024 TRIGGER public merchant_future_offering_service_terms trg_merchant_future_offering_service_terms_enforce_lifecycle superu
+5309; 2620 20001 TRIGGER public root_super_admin validate_root_super_admin_insert superu
+5138; 2606 17483 FK CONSTRAINT public activation_tokens activation_tokens_user_id_fkey superu
+5154; 2606 17719 FK CONSTRAINT public administrative_appointments administrative_appointments_appointed_by_fkey superu
+5155; 2606 17724 FK CONSTRAINT public administrative_appointments administrative_appointments_status_changed_by_fkey superu
+5156; 2606 17714 FK CONSTRAINT public administrative_appointments administrative_appointments_user_id_fkey superu
+5210; 2606 18632 FK CONSTRAINT public audit_logs audit_logs_action_id_fkey superu
+5211; 2606 18637 FK CONSTRAINT public audit_logs audit_logs_entity_type_id_fkey superu
+5212; 2606 18627 FK CONSTRAINT public audit_logs audit_logs_user_id_fkey superu
+5140; 2606 17514 FK CONSTRAINT public auth_token_blacklist auth_token_blacklist_user_id_fkey superu
+5161; 2606 17889 FK CONSTRAINT public categories categories_department_id_fkey superu
+5162; 2606 17894 FK CONSTRAINT public categories categories_parent_id_fkey superu
+5207; 2606 18583 FK CONSTRAINT public commerce_route_events commerce_route_events_future_offering_id_fkey superu
+5208; 2606 18578 FK CONSTRAINT public commerce_route_events commerce_route_events_route_id_fkey superu
+5209; 2606 18588 FK CONSTRAINT public commerce_route_events commerce_route_events_user_id_fkey superu
+5205; 2606 18554 FK CONSTRAINT public commerce_routes commerce_routes_future_offering_id_fkey superu
+5206; 2606 18559 FK CONSTRAINT public commerce_routes commerce_routes_merchant_id_fkey superu
+5232; 2606 19003 FK CONSTRAINT public merchant_billable_event_fee_types fk_merchant_billable_event_fee_types_fee_type superu
+5227; 2606 18972 FK CONSTRAINT public merchant_billable_events fk_merchant_billable_events_billing_period superu
+5228; 2606 18977 FK CONSTRAINT public merchant_billable_events fk_merchant_billable_events_engagement_event superu
+5229; 2606 18962 FK CONSTRAINT public merchant_billable_events fk_merchant_billable_events_future_offering superu
+5230; 2606 18967 FK CONSTRAINT public merchant_billable_events fk_merchant_billable_events_future_offering_event superu
+5231; 2606 18957 FK CONSTRAINT public merchant_billable_events fk_merchant_billable_events_merchant superu
+5233; 2606 19037 FK CONSTRAINT public merchant_fee_calculations fk_merchant_fee_calculations_billable_event superu
+5234; 2606 19042 FK CONSTRAINT public merchant_fee_calculations fk_merchant_fee_calculations_fee_schedule superu
+5235; 2606 19047 FK CONSTRAINT public merchant_fee_calculations fk_merchant_fee_calculations_fee_type superu
+5236; 2606 19032 FK CONSTRAINT public merchant_fee_calculations fk_merchant_fee_calculations_merchant superu
+5168; 2606 18023 FK CONSTRAINT public merchant_future_offering_billing_periods fk_merchant_future_offering_billing_periods_service_term superu
+5183; 2606 18294 FK CONSTRAINT public merchant_future_offering_engagement_options fk_merchant_future_offering_engagement_options_group superu
+5167; 2606 17998 FK CONSTRAINT public merchant_future_offering_service_periods fk_merchant_future_offering_service_periods_service_term superu
+5165; 2606 17976 FK CONSTRAINT public merchant_future_offering_service_terms fk_merchant_future_offering_service_terms_supersedes superu
+5245; 2606 19209 FK CONSTRAINT public merchant_invoice_items fk_merchant_invoice_items_fee_calculation superu
+5246; 2606 19204 FK CONSTRAINT public merchant_invoice_items fk_merchant_invoice_items_invoice superu
+5148; 2606 17618 FK CONSTRAINT public root_super_admin fk_root_super_admin_succession_event superu
+5270; 2606 19652 FK CONSTRAINT public future_offering_beta_capacity future_offering_beta_capacity_future_offering_id_fkey superu
+5265; 2606 19603 FK CONSTRAINT public future_offering_media future_offering_media_future_offering_id_fkey superu
+5266; 2606 19598 FK CONSTRAINT public future_offering_media future_offering_media_id_fkey superu
+5267; 2606 19619 FK CONSTRAINT public future_offering_media_variants future_offering_media_variants_asset_id_fkey superu
+5268; 2606 19624 FK CONSTRAINT public future_offering_media_variants future_offering_media_variants_object_id_fkey superu
+5269; 2606 19641 FK CONSTRAINT public future_offering_publication future_offering_publication_future_offering_id_fkey superu
+5264; 2606 19575 FK CONSTRAINT public future_offering_revisions future_offering_revisions_future_offering_id_fkey superu
+5203; 2606 18529 FK CONSTRAINT public future_offering_risk_flags future_offering_risk_flags_future_offering_id_fkey superu
+5204; 2606 18534 FK CONSTRAINT public future_offering_risk_flags future_offering_risk_flags_resolved_by_fkey superu
+5201; 2606 18512 FK CONSTRAINT public future_offering_trust_review_decisions future_offering_trust_review_decisions_decided_by_fkey superu
+5202; 2606 18507 FK CONSTRAINT public future_offering_trust_review_decisions future_offering_trust_review_decisions_review_id_fkey superu
+5198; 2606 18486 FK CONSTRAINT public future_offering_trust_reviews future_offering_trust_reviews_assigned_to_fkey superu
+5199; 2606 18481 FK CONSTRAINT public future_offering_trust_reviews future_offering_trust_reviews_future_offering_id_fkey superu
+5200; 2606 18491 FK CONSTRAINT public future_offering_trust_reviews future_offering_trust_reviews_reviewed_by_fkey superu
+5129; 2606 17280 FK CONSTRAINT public media_objects media_objects_owner_user_id_fkey superu
+5219; 2606 18808 FK CONSTRAINT public merchant_accounts merchant_accounts_merchant_id_fkey superu
+5220; 2606 18813 FK CONSTRAINT public merchant_accounts merchant_accounts_principal_user_id_fkey superu
+5224; 2606 18908 FK CONSTRAINT public merchant_billing_accounts merchant_billing_accounts_merchant_id_fkey superu
+5225; 2606 18933 FK CONSTRAINT public merchant_billing_ledger_entries merchant_billing_ledger_entries_fee_type_id_fkey superu
+5226; 2606 18928 FK CONSTRAINT public merchant_billing_ledger_entries merchant_billing_ledger_entries_merchant_id_fkey superu
+5180; 2606 18207 FK CONSTRAINT public merchant_contacts merchant_contacts_merchant_id_fkey superu
+5179; 2606 18190 FK CONSTRAINT public merchant_domains merchant_domains_merchant_id_fkey superu
+5239; 2606 19097 FK CONSTRAINT public merchant_fee_reversals merchant_fee_reversals_merchant_id_fkey superu
+5240; 2606 19102 FK CONSTRAINT public merchant_fee_reversals merchant_fee_reversals_original_fee_calculation_id_fkey superu
+5241; 2606 19107 FK CONSTRAINT public merchant_fee_reversals merchant_fee_reversals_reversal_fee_calculation_id_fkey superu
+5196; 2606 18461 FK CONSTRAINT public merchant_fee_waivers merchant_fee_waivers_fee_type_id_fkey superu
+5197; 2606 18456 FK CONSTRAINT public merchant_fee_waivers merchant_fee_waivers_merchant_id_fkey superu
+5182; 2606 18248 FK CONSTRAINT public merchant_future_offering_engagement_action_groups merchant_future_offering_engagement_act_future_offering_id_fkey superu
+5184; 2606 18289 FK CONSTRAINT public merchant_future_offering_engagement_options merchant_future_offering_engagement_o_engagement_action_id_fkey superu
+5185; 2606 18284 FK CONSTRAINT public merchant_future_offering_engagement_options merchant_future_offering_engagement_opt_future_offering_id_fkey superu
+5166; 2606 17971 FK CONSTRAINT public merchant_future_offering_service_terms merchant_future_offering_service_terms_future_offering_id_fkey superu
+5181; 2606 18226 FK CONSTRAINT public merchant_future_offerings_assets merchant_future_offerings_assets_future_offering_id_fkey superu
+5163; 2606 17940 FK CONSTRAINT public merchant_future_offerings merchant_future_offerings_category_id_fkey superu
+5186; 2606 18310 FK CONSTRAINT public merchant_future_offerings_events merchant_future_offerings_events_future_offering_id_fkey superu
+5187; 2606 18315 FK CONSTRAINT public merchant_future_offerings_events merchant_future_offerings_events_performed_by_fkey superu
+5164; 2606 17935 FK CONSTRAINT public merchant_future_offerings merchant_future_offerings_merchant_id_fkey superu
+5243; 2606 19178 FK CONSTRAINT public merchant_invoices merchant_invoices_future_offering_id_fkey superu
+5244; 2606 19173 FK CONSTRAINT public merchant_invoices merchant_invoices_merchant_id_fkey superu
+5242; 2606 19132 FK CONSTRAINT public merchant_payment_methods merchant_payment_methods_merchant_id_fkey superu
+5247; 2606 19239 FK CONSTRAINT public merchant_payments merchant_payments_invoice_id_fkey superu
+5248; 2606 19234 FK CONSTRAINT public merchant_payments merchant_payments_merchant_id_fkey superu
+5249; 2606 19244 FK CONSTRAINT public merchant_payments merchant_payments_payment_method_id_fkey superu
+5169; 2606 18056 FK CONSTRAINT public merchant_platform_credit_accounts merchant_platform_credit_accounts_merchant_id_fkey superu
+5237; 2606 19068 FK CONSTRAINT public merchant_platform_credit_applications merchant_platform_credit_applications_credit_account_id_fkey superu
+5238; 2606 19073 FK CONSTRAINT public merchant_platform_credit_applications merchant_platform_credit_applications_fee_calculation_id_fkey superu
+5170; 2606 18085 FK CONSTRAINT public merchant_platform_credit_eligible_fee_types merchant_platform_credit_eligible_fee_ty_credit_account_id_fkey superu
+5171; 2606 18090 FK CONSTRAINT public merchant_platform_credit_eligible_fee_types merchant_platform_credit_eligible_fee_types_fee_type_id_fkey superu
+5223; 2606 18890 FK CONSTRAINT public merchant_program_fee_schedules merchant_program_fee_schedules_fee_type_id_fkey superu
+5221; 2606 18856 FK CONSTRAINT public merchant_registrations merchant_registrations_merchant_id_fkey superu
+5222; 2606 18851 FK CONSTRAINT public merchant_registrations merchant_registrations_principal_user_id_fkey superu
+5175; 2606 18147 FK CONSTRAINT public merchant_trust_events merchant_trust_events_merchant_id_fkey superu
+5176; 2606 18152 FK CONSTRAINT public merchant_trust_events merchant_trust_events_performed_by_fkey superu
+5177; 2606 18171 FK CONSTRAINT public merchant_trust_notes merchant_trust_notes_created_by_fkey superu
+5178; 2606 18166 FK CONSTRAINT public merchant_trust_notes merchant_trust_notes_merchant_id_fkey superu
+5172; 2606 18108 FK CONSTRAINT public merchant_trust_profiles merchant_trust_profiles_merchant_id_fkey superu
+5173; 2606 18113 FK CONSTRAINT public merchant_trust_profiles merchant_trust_profiles_reviewed_by_fkey superu
+5174; 2606 18133 FK CONSTRAINT public merchant_verifications merchant_verifications_merchant_id_fkey superu
+5218; 2606 18785 FK CONSTRAINT public password_resets password_resets_user_id_fkey superu
+5150; 2606 17638 FK CONSTRAINT public platform_bootstrap_claims platform_bootstrap_claims_completed_user_id_fkey superu
+5151; 2606 17670 FK CONSTRAINT public platform_installation platform_installation_bootstrap_claim_id_fkey superu
+5152; 2606 17675 FK CONSTRAINT public platform_installation platform_installation_bootstrap_succession_generation_orig_fkey superu
+5153; 2606 17665 FK CONSTRAINT public platform_installation platform_installation_original_bootstrap_user_id_fkey superu
+5159; 2606 17807 FK CONSTRAINT public platform_setting_history platform_setting_history_changed_by_fkey superu
+5160; 2606 17802 FK CONSTRAINT public platform_setting_history platform_setting_history_platform_setting_id_fkey superu
+5157; 2606 17782 FK CONSTRAINT public platform_settings platform_settings_created_by_fkey superu
+5158; 2606 17787 FK CONSTRAINT public platform_settings platform_settings_updated_by_fkey superu
+5139; 2606 17500 FK CONSTRAINT public refresh_tokens refresh_tokens_user_id_fkey superu
+5144; 2606 17570 FK CONSTRAINT public role_permissions role_permissions_permission_id_fkey superu
+5145; 2606 17565 FK CONSTRAINT public role_permissions role_permissions_role_id_fkey superu
+5250; 2606 19330 FK CONSTRAINT public root_co_holder root_co_holder_appointed_by_fkey superu
+5251; 2606 19325 FK CONSTRAINT public root_co_holder root_co_holder_user_id_fkey superu
+5263; 2606 19467 FK CONSTRAINT public root_consultant_grants root_consultant_grants_user_id_fkey superu
+5258; 2606 19412 FK CONSTRAINT public root_continuity_events root_continuity_events_actor_id_fkey superu
+5259; 2606 19417 FK CONSTRAINT public root_continuity_events root_continuity_events_target_id_fkey superu
+5256; 2606 19394 FK CONSTRAINT public root_honorary_standing root_honorary_standing_succession_generation_fkey superu
+5257; 2606 19389 FK CONSTRAINT public root_honorary_standing root_honorary_standing_user_id_fkey superu
+5146; 2606 17593 FK CONSTRAINT public root_succession_events root_succession_events_predecessor_user_id_fkey superu
+5147; 2606 17598 FK CONSTRAINT public root_succession_events root_succession_events_successor_user_id_fkey superu
+5254; 2606 19369 FK CONSTRAINT public root_succession_proposals root_succession_proposals_incumbent_id_fkey superu
+5255; 2606 19374 FK CONSTRAINT public root_succession_proposals root_succession_proposals_successor_id_fkey superu
+5252; 2606 19351 FK CONSTRAINT public root_successor_designations root_successor_designations_designated_by_fkey superu
+5253; 2606 19346 FK CONSTRAINT public root_successor_designations root_successor_designations_user_id_fkey superu
+5149; 2606 17613 FK CONSTRAINT public root_super_admin root_super_admin_user_id_fkey superu
+5260; 2606 19444 FK CONSTRAINT public root_transfer_evidence root_transfer_evidence_ceremony_id_fkey superu
+5261; 2606 19439 FK CONSTRAINT public root_transfer_evidence root_transfer_evidence_ledger_id_fkey superu
+5262; 2606 19449 FK CONSTRAINT public root_transfer_evidence root_transfer_evidence_proposal_id_fkey superu
+5271; 2606 20044 FK CONSTRAINT public signal_watch_commands signal_watch_commands_future_offering_id_fkey superu
+5272; 2606 20039 FK CONSTRAINT public signal_watch_commands signal_watch_commands_user_id_fkey superu
+5137; 2606 17442 FK CONSTRAINT public user_external_identities user_external_identities_user_id_fkey superu
+5190; 2606 18369 FK CONSTRAINT public user_future_offering_engagement_action_selections user_future_offering_engagement_actio_engagement_option_id_fkey superu
+5191; 2606 18364 FK CONSTRAINT public user_future_offering_engagement_action_selections user_future_offering_engagement_action_selec_engagement_id_fkey superu
+5192; 2606 18388 FK CONSTRAINT public user_future_offering_engagement_events user_future_offering_engagement_events_engagement_id_fkey superu
+5194; 2606 18431 FK CONSTRAINT public user_future_offering_engagement_submission_items user_future_offering_engagement_submi_engagement_option_id_fkey superu
+5195; 2606 18426 FK CONSTRAINT public user_future_offering_engagement_submission_items user_future_offering_engagement_submission_i_submission_id_fkey superu
+5193; 2606 18409 FK CONSTRAINT public user_future_offering_engagement_submissions user_future_offering_engagement_submissions_engagement_id_fkey superu
+5188; 2606 18344 FK CONSTRAINT public user_future_offering_engagements user_future_offering_engagements_future_offering_id_fkey superu
+5189; 2606 18339 FK CONSTRAINT public user_future_offering_engagements user_future_offering_engagements_user_id_fkey superu
+5216; 2606 18766 FK CONSTRAINT public user_notification_channels user_notification_channels_channel_id_fkey superu
+5217; 2606 18761 FK CONSTRAINT public user_notification_channels user_notification_channels_user_notification_id_fkey superu
+5134; 2606 17420 FK CONSTRAINT public user_notification_preferences user_notification_preferences_channel_id_fkey superu
+5135; 2606 17415 FK CONSTRAINT public user_notification_preferences user_notification_preferences_notification_type_id_fkey superu
+5136; 2606 17410 FK CONSTRAINT public user_notification_preferences user_notification_preferences_user_id_fkey superu
+5213; 2606 18743 FK CONSTRAINT public user_notifications user_notifications_future_offering_id_fkey superu
+5214; 2606 18748 FK CONSTRAINT public user_notifications user_notifications_notification_type_id_fkey superu
+5215; 2606 18738 FK CONSTRAINT public user_notifications user_notifications_user_id_fkey superu
+5130; 2606 17323 FK CONSTRAINT public user_profile_moderation_logs user_profile_moderation_logs_performed_by_fkey superu
+5131; 2606 17318 FK CONSTRAINT public user_profile_moderation_logs user_profile_moderation_logs_user_id_fkey superu
+5128; 2606 17262 FK CONSTRAINT public user_profile_private_identities user_profile_private_identities_user_id_fkey superu
+5132; 2606 17361 FK CONSTRAINT public user_profile_social_links user_profile_social_links_platform_id_fkey superu
+5133; 2606 17356 FK CONSTRAINT public user_profile_social_links user_profile_social_links_user_id_fkey superu
+5127; 2606 17247 FK CONSTRAINT public user_profiles user_profiles_user_id_fkey superu
+5141; 2606 17542 FK CONSTRAINT public user_role_assignments user_role_assignments_assigned_by_fkey superu
+5142; 2606 17537 FK CONSTRAINT public user_role_assignments user_role_assignments_role_id_fkey superu
+5143; 2606 17532 FK CONSTRAINT public user_role_assignments user_role_assignments_user_id_fkey superu

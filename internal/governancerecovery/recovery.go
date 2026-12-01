@@ -1,4 +1,7 @@
+// Package governancerecovery implements infrastructure-only governance recovery and approval verification.
+//
 // focodebase/fobackend/internal/governancerecovery/recovery.go
+//
 // Infrastructure operator boundary. Never imported by the HTTP API. The Board
 // decides; CIO coordinates; Engineering reviews a bound plan then executes it.
 package governancerecovery

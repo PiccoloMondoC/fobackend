@@ -83,6 +83,9 @@ type UserProfileNotificationPreference struct {
 // UserProfile represents the canonical persisted user profile row plus normalized related data.
 type UserProfile struct {
  FullLegalName *string `json:"-"`
+ EligibilityCountry *string `json:"-"`
+ EligibilityState *string `json:"-"`
+ DateOfBirth *string `json:"-"`
  HasPhoto bool `json:"-"`
 	UserID           uuid.UUID  `json:"user_id" db:"user_id"`
 	FirstName        *string    `json:"-" db:"first_name"`

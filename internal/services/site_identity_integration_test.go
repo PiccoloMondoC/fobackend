@@ -1,4 +1,7 @@
-// internal/services/site_identity_integration_test.go
+// Package services coordinates application workflows, authorization, and transactional domain operations.
+//
+// focodebase/fobackend/internal/services/site_identity_integration_test.go
+//
 // Opt-in full service tests. Use a disposable database initialized by canonical
 // startup with an active incumbent. Saves and restoration are both audited.
 package services

@@ -1,4 +1,7 @@
+// Package bootstrap loads and validates application startup configuration.
+//
 // focodebase/fobackend/internal/bootstrap/bootstrap_root_test.go
+//
 //
 // Tests that startup configuration carries no privileged identity and
 // refuses the retired ROOT_SUPER_ADMIN_BOOTSTRAP_EMAIL variable.

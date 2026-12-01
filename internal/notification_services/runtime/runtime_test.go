@@ -1,3 +1,5 @@
+// Package notificationruntime composes notification runtime dependencies and validates their configuration.
+//
 // focodebase/fobackend/internal/notification_services/runtime/runtime_test.go
 package notificationruntime
 

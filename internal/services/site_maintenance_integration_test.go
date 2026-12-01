@@ -1,7 +1,10 @@
+// Package services coordinates application workflows, authorization, and transactional domain operations.
+//
+// focodebase/fobackend/internal/services/site_maintenance_integration_test.go
+//
 // Owner-run only. Reuses the established explicitly disposable governance DB
 // harness and its reset guards. No new database-reset convention is introduced.
 //
-// focodebase/fobackend/internal/services/site_maintenance_integration_test.go
 package services
 
 import (

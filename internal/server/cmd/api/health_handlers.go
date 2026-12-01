@@ -1,4 +1,6 @@
-// focodebase/fobackend/internal/server/cmd/api/health_handlers
+// Package main provides API transport, routing, and HTTP boundary validation.
+//
+// focodebase/fobackend/internal/server/cmd/api/health_handlers.go
 package main
 
 import (

@@ -1,4 +1,7 @@
+// Package email implements email delivery and validates message and provider boundaries.
+//
 // focodebase/fobackend/internal/notification_services/email/root_bootstrap.go
+//
 // Installation invitations reuse the canonical email service and SMTP provider.
 package email
 import (

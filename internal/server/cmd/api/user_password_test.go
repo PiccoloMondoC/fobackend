@@ -1,4 +1,7 @@
+// Package main provides API transport, routing, and HTTP boundary validation.
+//
 // focodebase/fobackend/internal/server/cmd/api/user_password_test.go
+//
 //
 // Boundary tests for password recovery, password change, and shared
 // credential-link construction. These exercise the security-relevant public

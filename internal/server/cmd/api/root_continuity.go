@@ -1,4 +1,7 @@
+// Package main provides API transport, routing, and HTTP boundary validation.
+//
 // focodebase/fobackend/internal/server/cmd/api/root_continuity.go
+//
 // Authenticated, rate-limited continuity transport. No recovery executor route.
 package main
 import (

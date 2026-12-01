@@ -1,4 +1,7 @@
+// Package main provides API transport, routing, and HTTP boundary validation.
+//
 // focodebase/fobackend/internal/server/cmd/api/admin_governance_test.go
+//
 //
 // Pure unit tests for governance error mapping and Platform Settings
 // administration governance. No database or HTTP server.

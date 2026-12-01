@@ -1,3 +1,5 @@
+// Package main provides API transport, routing, and HTTP boundary validation.
+//
 // focodebase/fobackend/internal/server/cmd/api/public_registry.go
 package main
 

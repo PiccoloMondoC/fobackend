@@ -1,4 +1,7 @@
+// Package data provides persistence models, database operations, and data-integrity validation.
+//
 // focodebase/fobackend/internal/data/role_administration_tx.go
+//
 // CE authoritative role catalog/assignment transaction primitives.
 package data
 

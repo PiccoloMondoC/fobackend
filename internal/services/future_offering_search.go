@@ -53,7 +53,7 @@ func(s *Service)SearchPublicOfferings(ctx context.Context,in PublicOfferingSearc
 				media,err:=s.Models.MerchantFutureOffering.ListMediaTx(ctx,tx,id);if err!=nil{return err}
 				result.Items=append(result.Items,FutureOfferingPreview{Offering:fo,Brand:brand,Media:media})
 			}
-			return nil
+			return loadPublicWatchCounts(ctx,tx,result.Items)
 		})
 		var databaseError *pgconn.PgError
 		if err==nil||!errors.As(err,&databaseError)||databaseError.Code!="40001"{return result,err}

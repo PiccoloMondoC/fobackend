@@ -1,4 +1,7 @@
+// Package security provides security primitives and tests their credential-generation guarantees.
+//
 // focodebase/fobackend/internal/security/numeric_code_test.go
+//
 //
 // Tests for GenerateNumericCode, the generator for the short manual
 // email-confirmation credential.

@@ -1,4 +1,6 @@
-// focodebase/fobackend/internal/deployment_readiness_register.go
+// Package deployment records deployment-readiness requirements and engineering release safeguards.
+//
+// focodebase/fobackend/internal/deployment/deployment_readiness_register.go
 package deployment
 
 // Sagrenti Deployment Readiness Register

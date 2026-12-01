@@ -1,4 +1,7 @@
+// Package services coordinates application workflows, authorization, and transactional domain operations.
+//
 // focodebase/fobackend/internal/services/ce_governance_regression_test.go
+//
 // CE regression coverage. Runs only against the explicitly disposable database
 // accepted by newGovernanceHarness; no production database reset is permitted.
 package services

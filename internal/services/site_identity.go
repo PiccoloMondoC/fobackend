@@ -1,3 +1,7 @@
+// Package services coordinates application workflows, authorization, and transactional domain operations.
+//
+// focodebase/fobackend/internal/services/site_identity.go
+//
 // BUSINESS-NEUTRAL SOURCE RULE — BEG 3.17–3.18
 // CE and engineering own this naming rule. Use platform for neutral internal
 // identifiers; use the platform in general UI prose. Capitalize Platform only
@@ -14,7 +18,6 @@
 // Run tools/check_business_neutrality.py before source release. Existing
 // violations are not automatically grandfathered or approved.
 
-// internal/services/site_identity.go
 // CE Site Identity boundary: validate -> lock active actor -> permission ->
 // presentation mutex -> singleton -> revision -> write -> history -> audit.
 // Startup takes only the presentation mutex; it never waits on actor rows.

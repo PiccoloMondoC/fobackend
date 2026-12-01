@@ -1,3 +1,7 @@
+// Package main provides the infrastructure-only maintenance recovery executable.
+//
+// focodebase/fobackend/internal/maintenance-recovery/main.go
+//
 // Infrastructure operator executable. Never linked into or exposed by the API.
 // Trust keys are read from a protected directory selected by infrastructure.
 package main

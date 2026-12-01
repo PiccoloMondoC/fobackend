@@ -1,4 +1,7 @@
+// Package notificationservices defines provider-neutral notification contracts and message composition.
+//
 // focodebase/fobackend/internal/notification_services/email_confirmation_test.go
+//
 //
 // Tests for the email-confirmation message composer: link and code
 // validation, terminology, the link-free plain-text alternative, and that the

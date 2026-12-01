@@ -1,3 +1,6 @@
+// Package main provides API transport, routing, and HTTP boundary validation.
+//
+// focodebase/fobackend/internal/server/cmd/api/merchant_accounts_mine_test.go
 package main
 
 import (

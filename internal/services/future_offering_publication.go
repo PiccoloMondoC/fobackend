@@ -31,7 +31,7 @@ type FutureOfferingGallery struct {
 }
 // FutureOfferingPreview contains a canonical FO for projection at the HTTP boundary.
 // Never serialize this structure publicly: FO contains merchant-private facts.
-type FutureOfferingPreview struct { Offering *data.MerchantFutureOffering; Brand string; Media []data.FutureOfferingMedia }
+type FutureOfferingPreview struct { Offering *data.MerchantFutureOffering; Brand string; Media []data.FutureOfferingMedia; WatchCount int64 }
 
 const offeringMediaTransportLimit = 64 << 20
 
@@ -155,7 +155,8 @@ func(s *Service) ActivateFutureOffering(ctx context.Context,actor,merchant,fo uu
 func(s *Service) PublicFutureOffering(ctx context.Context,fo uuid.UUID)(FutureOfferingPreview,error){
  var out FutureOfferingPreview
  err:=s.runMerchantFutureOfferingTx(ctx,"PublicFutureOffering",false,func(ctx context.Context,tx pgx.Tx)error{
-  var err error;out.Offering,out.Brand,err=s.Models.MerchantFutureOffering.PublicOfferingTx(ctx,tx,fo);if err!=nil{return err};out.Media,err=s.Models.MerchantFutureOffering.ListMediaTx(ctx,tx,fo);return err
+  var err error;out.Offering,out.Brand,err=s.Models.MerchantFutureOffering.PublicOfferingTx(ctx,tx,fo);if err!=nil{return err};out.Media,err=s.Models.MerchantFutureOffering.ListMediaTx(ctx,tx,fo);if err!=nil{return err}
+  items:=[]FutureOfferingPreview{out};if err=loadPublicWatchCounts(ctx,tx,items);err!=nil{return err};out=items[0];return nil
  });return out,err
 }
 // OpenFutureOfferingMedia checks public eligibility or explicit merchant scope
@@ -267,7 +268,7 @@ func(s *Service) ListPublicOfferings(ctx context.Context,merchant *uuid.UUID,bef
   }
   ids,err:=s.Models.MerchantFutureOffering.PublicOfferingPageTx(ctx,tx,merchant,before,beforeID,category);if err!=nil{return err};more:=len(ids)>24;if more{ids=ids[:24]}
   for _,id:=range ids{f,brand,err:=s.Models.MerchantFutureOffering.PublicOfferingTx(ctx,tx,id);if err!=nil{return err};assets,err:=s.Models.MerchantFutureOffering.ListMediaTx(ctx,tx,id);if err!=nil{return err};result.Items=append(result.Items,FutureOfferingPreview{Offering:f,Brand:brand,Media:assets})}
-  if more&&len(result.Items)>0{last:=result.Items[len(result.Items)-1].Offering;result.Before=last.PublishedAt;id:=last.ID;result.BeforeID=&id};return nil
+  if more&&len(result.Items)>0{last:=result.Items[len(result.Items)-1].Offering;result.Before=last.PublishedAt;id:=last.ID;result.BeforeID=&id};return loadPublicWatchCounts(ctx,tx,result.Items)
  });return result,err
 }
 

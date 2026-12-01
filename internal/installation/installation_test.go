@@ -1,3 +1,5 @@
+// Package installation governs installation authorization and validates installation trust boundaries.
+//
 // focodebase/fobackend/internal/installation/installation_test.go
 package installation
 import (

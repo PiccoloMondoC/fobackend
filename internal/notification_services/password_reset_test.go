@@ -1,3 +1,5 @@
+// Package notificationservices defines provider-neutral notification contracts and message composition.
+//
 // focodebase/fobackend/internal/notification_services/password_reset_test.go
 package notificationservices
 

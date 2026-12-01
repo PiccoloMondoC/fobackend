@@ -215,11 +215,12 @@ func (app *Application) AuthMiddleware(next http.Handler) http.Handler {
 			return
 		}
 
-        if !identityCompletionTransport(r.Method,r.URL.Path) {
+        if !identityCompletionTransport(r.Method,r.URL.Path) && !radarRecoveryTransport(r.Method,r.URL.Path) {
          w.Header().Set("Cache-Control","no-store")
          identity,identityErr:=app.InternalServices.AccountIdentityInternal(r.Context(),userID)
          if identityErr!=nil {app.respondWithErrorCode(w,503,"identity_unavailable","Your identity could not be checked. Please try again.");return}
-         if !identity.ProfileComplete {app.respondWithErrorCode(w,403,"identity_completion_required","Complete your Full Legal Name and User Handle to continue.");return}
+         if identity.ProfileComplete && !identity.AgeEligible {app.respondWithErrorCode(w,403,"age_ineligible","You do not meet the applicable minimum age.");return}
+         if !identity.ProfileComplete {app.respondWithErrorCode(w,403,"identity_completion_required","Complete your Full Legal Name, User Handle, and Date of Birth to continue.");return}
         }
 		// 3️⃣  Resolve the authenticated user's current authorization class.
 		// A missing role is an authorization outcome; persistence failures and

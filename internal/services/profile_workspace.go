@@ -25,7 +25,7 @@ type ProfileDetails struct {
  CreatedAt time.Time `json:"created_at"`
  UpdatedAt time.Time `json:"updated_at"`
 }
-type ProfileWorkspace struct {State string `json:"state"`;Profile *ProfileDetails `json:"profile"`;Completeness ProfileAssessment `json:"completeness"`}
+type ProfileWorkspace struct {AgeEligible bool `json:"age_eligible"`;State string `json:"state"`;Profile *ProfileDetails `json:"profile"`;Completeness ProfileAssessment `json:"completeness"`}
 func AssessProfileInformation(p *data.UserProfile)ProfileAssessment{
  a:=ProfileAssessment{Fields:[]ProfileFact{}}
  for _,f:=range data.ProfileFieldNames(){
@@ -47,7 +47,7 @@ func profileWorkspace(p *data.UserProfile)*ProfileWorkspace{
  values:=map[string]*string{};for _,f:=range data.ProfileFieldNames(){v:=data.ProfileFieldValue(p,f);if v==nil{values[f]=nil}else{copy:=*v;values[f]=&copy}}
  links:=p.SocialLinks;if links==nil{links=[]data.UserProfileSocialLink{}}
  preferences:=p.NotificationPreferences;if preferences==nil{preferences=[]data.UserProfileNotificationPreference{}}
- w.State="active";w.Profile=&ProfileDetails{UserID:p.UserID,Values:values,SocialLinks:links,NotificationPreferences:preferences,HasPhoto:p.HasPhoto,CreatedAt:p.CreatedAt,UpdatedAt:p.UpdatedAt};return w
+ w.AgeEligible=data.MeetsProfileAgePolicy(*p,time.Now().UTC());w.State="active";w.Profile=&ProfileDetails{UserID:p.UserID,Values:values,SocialLinks:links,NotificationPreferences:preferences,HasPhoto:p.HasPhoto,CreatedAt:p.CreatedAt,UpdatedAt:p.UpdatedAt};return w
 }
 // ValidateProfileServicesInternal is called during construction and startup.
 // It validates composition, not account data or activity eligibility.
@@ -94,6 +94,7 @@ func(s *Service)SaveOwnProfileInternal(ctx context.Context,id uuid.UUID,changes 
   missing:=data.ProfileFieldErrors{}
   if next.FullLegalName==nil||strings.TrimSpace(*next.FullLegalName)==""||data.ProfileFieldProblem("full_legal_name",next.FullLegalName)!=""{missing["full_legal_name"]="required"}
   if next.UserHandle==nil||strings.TrimSpace(*next.UserHandle)==""||data.ProfileFieldProblem("user_handle",next.UserHandle)!=""{missing["user_handle"]="required"}
+  if next.DateOfBirth==nil || data.ProfileFieldProblem("date_of_birth",next.DateOfBirth)!="" {missing["date_of_birth"]="required"}
   if len(missing)>0{return missing}
   if !create && len(fields)==0 && next.UserHandle!=nil {
    var claimed bool
@@ -137,7 +138,7 @@ func WithProfileActorContext(ctx context.Context,id uuid.UUID)context.Context{re
 func(s *Service)GetOwnPublicIdentityInternal(ctx context.Context,id uuid.UUID)(map[string]any,error){
  ctx,cancel,err:=s.profileRequest(ctx,id);if err!=nil{return nil,err};defer cancel()
  identity,err:=s.AccountIdentityInternal(ctx,id);if err!=nil{return nil,err}
- return map[string]any{"user_handle":identity.UserHandle,"profile_complete":identity.ProfileComplete,"email_prefix":identity.EmailPrefix},nil
+ return map[string]any{"user_handle":identity.UserHandle,"profile_complete":identity.ProfileComplete,"email_prefix":identity.EmailPrefix,"age_eligible":identity.AgeEligible},nil
 }
 func profileAdministrativeView(p *data.UserProfile)map[string]any{
  // Flat directory contract retained. Legal names (new and old) never enter it.

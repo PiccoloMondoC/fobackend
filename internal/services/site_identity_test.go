@@ -1,4 +1,6 @@
-// internal/services/site_identity_test.go
+// Package services coordinates application workflows, authorization, and transactional domain operations.
+//
+// focodebase/fobackend/internal/services/site_identity_test.go
 package services
 import (
  "errors"

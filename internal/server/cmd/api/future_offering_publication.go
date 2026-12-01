@@ -98,10 +98,11 @@ type OfferingPublicResponse struct {
  LaunchWindowStart *string `json:"launch_window_start,omitempty"`
  LaunchDisplayText *string `json:"launch_display_text,omitempty"`
  Media []data.FutureOfferingMedia `json:"media"`
+ WatchCount int64 `json:"watch_count"`
 }
 func offeringPublicResponse(v services.FutureOfferingPreview)OfferingPublicResponse{
  f:=v.Offering;var start *string;if f.LaunchWindowStart!=nil{s:=f.LaunchWindowStart.Format("2006-01-02");start=&s}
- return OfferingPublicResponse{ID:f.ID,BrandID:f.MerchantID,Brand:v.Brand,Title:f.Title,Summary:f.Summary,Description:f.Description,LaunchAt:f.LaunchAt,LaunchWindowPrecision:f.LaunchWindowPrecision,LaunchWindowStart:start,LaunchDisplayText:f.LaunchDisplayText,Media:v.Media}
+ return OfferingPublicResponse{ID:f.ID,BrandID:f.MerchantID,Brand:v.Brand,Title:f.Title,Summary:f.Summary,Description:f.Description,LaunchAt:f.LaunchAt,LaunchWindowPrecision:f.LaunchWindowPrecision,LaunchWindowStart:start,LaunchDisplayText:f.LaunchDisplayText,Media:v.Media,WatchCount:v.WatchCount}
 }
 // GetPublicFutureOfferingHandler has no merchant-authorization fallback.
 func(app *Application) GetPublicFutureOfferingHandler(w http.ResponseWriter,r *http.Request){

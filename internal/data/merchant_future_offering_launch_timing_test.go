@@ -1,3 +1,5 @@
+// Package data provides persistence models, database operations, and data-integrity validation.
+//
 // focodebase/fobackend/internal/data/merchant_future_offering_launch_timing_test.go
 package data
 

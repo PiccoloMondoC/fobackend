@@ -19,7 +19,7 @@ func(m *UserProfileModel)profileModelTx(ctx context.Context,id uuid.UUID,fn func
  if err=fn(tx);err!=nil{return ProfileDatabaseError(err)};return ProfileDatabaseError(tx.Commit(ctx))
 }
 func profileReplacement(p *UserProfile)ProfileChanges{
- changes:=ProfileChanges{};for _,f:=range ProfileFieldNames(){if f=="full_legal_name" && p.FullLegalName==nil{continue};changes[f]=ProfileFieldValue(p,f)};return changes
+ changes:=ProfileChanges{};for _,f:=range ProfileFieldNames(){if (f=="full_legal_name" && p.FullLegalName==nil) || ((f=="date_of_birth" || f=="eligibility_country" || f=="eligibility_state") && ProfileFieldValue(p,f)==nil){continue};changes[f]=ProfileFieldValue(p,f)};return changes
 }
 func(m *UserProfileModel)Insert(ctx context.Context,p *UserProfile)error{
  if p==nil||p.UserID==uuid.Nil{return ErrUserProfileInvalidInput}

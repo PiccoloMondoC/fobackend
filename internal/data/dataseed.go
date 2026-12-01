@@ -242,13 +242,14 @@ const (
 		('beta', 'Beta'),
 		('reservation_interest', 'Reservation Interest'),
 		('preorder_intent', 'Preorder Intent'),
-		('signup_intent', 'Signup Intent'),
-		('enrollment_intent', 'Enrollment Intent'),
+		('signup_intent', 'Sign-up Interest'),
+		('enrollment_intent', 'Enrollment Interest'),
 		('application_intent', 'Application Intent'),
-		('subscription_intent', 'Subscription Intent'),
+		('subscription_intent', 'Subscription Interest'),
 		('booking_intent', 'Booking Intent'),
-		('purchase_intent', 'Purchase Intent')
-	ON CONFLICT (code) DO NOTHING;
+		('purchase_intent', 'Purchase Interest')
+	ON CONFLICT (code) DO UPDATE SET name=EXCLUDED.name
+    WHERE engagement_actions.name IN ('Signup Intent','Enrollment Intent','Subscription Intent','Purchase Intent');
 `
 	insertMerchantFeeTypesQuery = `
 	INSERT INTO merchant_fee_types (code, display_name) VALUES

@@ -1,4 +1,7 @@
+// Package main provides API transport, routing, and HTTP boundary validation.
+//
 // focodebase/fobackend/internal/server/cmd/api/email_confirmation_links_test.go
+//
 //
 // Boundary tests for browser-origin link construction and confirmation-email
 // delivery. They need no database: links are built from the configured

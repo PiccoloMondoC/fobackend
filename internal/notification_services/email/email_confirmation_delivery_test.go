@@ -1,4 +1,7 @@
+// Package email implements email delivery and validates message and provider boundaries.
+//
 // focodebase/fobackend/internal/notification_services/email/email_confirmation_delivery_test.go
+//
 //
 // End-to-end check that the email-confirmation message leaves the SMTP
 // encoder as a real multipart/alternative email: a plain-text part and an

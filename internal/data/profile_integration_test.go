@@ -46,6 +46,23 @@ func TestCEProfileIntegration(t *testing.T) {
   _ = tx.Rollback(ctx)
   var count int;if err:=pool.QueryRow(ctx,`SELECT (SELECT count(*) FROM user_profiles WHERE user_id=$1)+(SELECT count(*) FROM global_handles WHERE entity_id=$1)+(SELECT count(*) FROM user_profile_private_identities WHERE user_id=$1)`,id).Scan(&count);err!=nil{t.Fatal(err)};if count!=0{t.Fatal("partial write escaped rollback")}
  })
+ t.Run("birth date stays private and survives unrelated updates",func(t *testing.T){
+  id:=user(t);create(t,id)
+  tx:=begin(t);if err:=model.LockProfileAccountTx(ctx,tx,id);err!=nil{t.Fatal(err)}
+  before,err:=model.ReadProfileTx(ctx,tx,id,true);if err!=nil{t.Fatal(err)}
+  before.FullLegalName=ceProfileString("Private Person")
+  next:=*before;next.DateOfBirth=ceProfileString("1990-12-10")
+  if err=model.SaveProfileTx(ctx,tx,before,&next);err!=nil{t.Fatal(err)}
+  stored,err:=model.ReadProfileTx(ctx,tx,id,false);if err!=nil{t.Fatal(err)}
+  if stored.DateOfBirth!=nil{t.Fatal("private date loaded by general profile read")}
+  if err=model.LoadPrivateProfileIdentityTx(ctx,tx,stored);err!=nil{t.Fatal(err)}
+  if stored.DateOfBirth==nil||*stored.DateOfBirth!="1990-12-10"{t.Fatal("private date lost")}
+  updated:=*stored;updated.Bio=ceProfileString("Biography")
+  if err=model.SaveProfileTx(ctx,tx,stored,&updated);err!=nil{t.Fatal(err)}
+  reread,err:=model.ReadProfileTx(ctx,tx,id,false);if err!=nil{t.Fatal(err)}
+  if err=model.LoadPrivateProfileIdentityTx(ctx,tx,reread);err!=nil{t.Fatal(err)}
+  if reread.DateOfBirth==nil||*reread.DateOfBirth!="1990-12-10"{t.Fatal("unrelated edit cleared date")}
+ })
  t.Run("private legal identity is additive and legacy names are retained",func(t *testing.T){
   id:=user(t);legacy:=create(t,id)
   tx:=begin(t);if err:=model.LockProfileAccountTx(ctx,tx,id);err!=nil{t.Fatal(err)}

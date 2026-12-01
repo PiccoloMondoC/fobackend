@@ -51,7 +51,7 @@ docker compose down -v
 
 
 cd ../downloads
-zip -r ./input_0022/input_0022.zip ./input_0022
+zip -r ./input_0026/input_0026.zip ./input_0026
 
 
 

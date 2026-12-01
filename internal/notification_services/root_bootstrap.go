@@ -1,4 +1,7 @@
+// Package notificationservices defines provider-neutral notification contracts and message composition.
+//
 // focodebase/fobackend/internal/notification_services/root_bootstrap.go
+//
 // Provider-neutral installation invitation. Bearer material appears only in the
 // secure HTML button href, never as visible copy or a separately printed token.
 package notificationservices

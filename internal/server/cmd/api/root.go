@@ -1,4 +1,7 @@
+// Package main provides API transport, routing, and HTTP boundary validation.
+//
 // focodebase/fobackend/internal/server/cmd/api/root.go
+//
 //
 // Root ("GET /") handler and a JSON NotFound handler for consistent API UX.
 // The root endpoint is a lightweight, human-friendly entry point that confirms

@@ -1,7 +1,7 @@
-//go:build integration
-
 // Package services tests photo ownership, atomic replacement, rollback and durable cleanup using an explicit disposable database.
 // focodebase/fobackend/internal/services/profile_media_integration_test.go
+//
+//go:build integration
 package services
 
 import (

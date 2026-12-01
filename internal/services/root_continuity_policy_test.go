@@ -1,3 +1,5 @@
+// Package services coordinates application workflows, authorization, and transactional domain operations.
+//
 // focodebase/fobackend/internal/services/root_continuity_policy_test.go
 package services
 import("testing";"github.com/PiccoloMondoC/focodebase/fobackend/internal/data";"github.com/google/uuid")

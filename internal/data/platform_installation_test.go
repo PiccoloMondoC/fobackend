@@ -1,3 +1,5 @@
+// Package data provides persistence models, database operations, and data-integrity validation.
+//
 // focodebase/fobackend/internal/data/platform_installation_test.go
 package data
 import (

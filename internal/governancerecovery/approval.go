@@ -1,4 +1,7 @@
+// Package governancerecovery implements infrastructure-only governance recovery and approval verification.
+//
 // focodebase/fobackend/internal/governancerecovery/approval.go
+//
 // Detached Ed25519 approvals bind the exact reviewed plan and ceremony UUID.
 // Trusted public keys are infrastructure-managed; no private signing key belongs
 // in this application, runtime environment, request file, or source delivery.

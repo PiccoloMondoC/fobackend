@@ -1,4 +1,7 @@
+// Package services coordinates application workflows, authorization, and transactional domain operations.
+//
 // focodebase/fobackend/internal/services/email_confirmation_test.go
+//
 //
 // Database-free tests for manual confirmation-code normalization and the
 // email-confirmation service configuration.

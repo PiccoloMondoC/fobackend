@@ -1,3 +1,6 @@
+// Package bootstrap loads and validates application startup configuration.
+//
+// focodebase/fobackend/internal/bootstrap/bootstrap_smtp_test.go
 package bootstrap
 
 import (

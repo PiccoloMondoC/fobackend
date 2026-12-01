@@ -1,4 +1,7 @@
+// Package bootstrap loads and validates application startup configuration.
+//
 // focodebase/fobackend/internal/bootstrap/bootstrap_frontend_test.go
+//
 //
 // Tests for the browser-origin (FRONTEND_URL) and email-confirmation code
 // configuration boundary.

@@ -1,6 +1,9 @@
-// CE HTTP boundary. Availability enforcement never constructs domain services.
+// Package main provides API transport, routing, and HTTP boundary validation.
 //
 // focodebase/fobackend/internal/server/cmd/api/site_maintenance.go
+//
+// CE HTTP boundary. Availability enforcement never constructs domain services.
+//
 package main
 
 import (

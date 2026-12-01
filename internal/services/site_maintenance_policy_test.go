@@ -1,3 +1,5 @@
+// Package services coordinates application workflows, authorization, and transactional domain operations.
+//
 // focodebase/fobackend/internal/services/site_maintenance_policy_test.go
 package services
 

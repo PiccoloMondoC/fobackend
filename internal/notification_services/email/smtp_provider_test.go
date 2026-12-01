@@ -1,3 +1,5 @@
+// Package email implements email delivery and validates message and provider boundaries.
+//
 // focodebase/fobackend/internal/notification_services/email/smtp_provider_test.go
 package email
 

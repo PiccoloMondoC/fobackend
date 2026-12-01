@@ -1,4 +1,7 @@
+// Package services coordinates application workflows, authorization, and transactional domain operations.
+//
 // focodebase/fobackend/internal/services/administrative_governance_policy_test.go
+//
 //
 // Pure unit tests for the administrative authority policy. No database.
 package services

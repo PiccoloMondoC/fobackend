@@ -338,10 +338,15 @@ func (m *DBConnectionParamsModel) CreateTables(db *pgxpool.Pool) error {
 		updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
 	);
 
-    -- Additive private storage. Existing profile/name rows are never rewritten.
+    -- Private identity and age eligibility fields.
     CREATE TABLE IF NOT EXISTS user_profile_private_identities (
         user_id UUID PRIMARY KEY REFERENCES user_profiles(user_id) ON DELETE CASCADE,
         full_legal_name TEXT NOT NULL CHECK (char_length(btrim(full_legal_name)) BETWEEN 1 AND 300),
+        date_of_birth DATE CONSTRAINT private_identity_birth_date_valid
+            CHECK (date_of_birth IS NULL OR
+                   (date_of_birth >= DATE '0001-01-01' AND date_of_birth <= CURRENT_DATE)),
+        eligibility_country TEXT,
+        eligibility_state TEXT,
         created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
         updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
     );
@@ -3063,10 +3068,8 @@ func (m *DBConnectionParamsModel) CreateTables(db *pgxpool.Pool) error {
 	-- Watch is Platform-owned and is intentionally represented at the FO
 	-- relationship level rather than as a merchant Engagement Action.
 	--
-	-- A relationship may originate through an explicit Watch or through the
-	-- consumer's first merchant Engagement Action. In the latter case the
-	-- Platform may establish background Watch state without treating that
-	-- Watch as an explicit consumer selection.
+	-- Watch is always an explicit consumer choice. A relationship created by
+	-- another action has NULL watch_state; it does not create a Watch event.
 	-- =====================================================================
 
 	CREATE TABLE IF NOT EXISTS user_future_offering_engagements (
@@ -3087,11 +3090,8 @@ func (m *DBConnectionParamsModel) CreateTables(db *pgxpool.Pool) error {
 				'removed'
 			)),
 
-		watch_state TEXT NOT NULL
-			CHECK (watch_state IN (
-				'explicit',
-				'background'
-			)),
+		watch_state TEXT CONSTRAINT explicit_watch_only
+            CHECK(watch_state IS NULL OR watch_state='explicit'),
 
 		notification_enabled BOOLEAN NOT NULL DEFAULT TRUE,
 
@@ -3373,6 +3373,19 @@ func (m *DBConnectionParamsModel) CreateTables(db *pgxpool.Pool) error {
 		
 
 	-- User Future Offering Engagement Events
+CREATE TABLE IF NOT EXISTS signal_watch_commands (
+ sequence BIGINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+ user_id UUID NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+ future_offering_id UUID NOT NULL REFERENCES merchant_future_offerings(id) ON DELETE CASCADE,
+ command_id UUID NOT NULL,
+ selected BOOLEAN NOT NULL,
+ changed BOOLEAN NOT NULL,
+ occurred_at TIMESTAMPTZ NOT NULL DEFAULT clock_timestamp(),
+ UNIQUE (user_id,future_offering_id,command_id)
+);
+CREATE INDEX IF NOT EXISTS idx_signal_watch_event_offering
+ ON signal_watch_commands (future_offering_id,sequence) WHERE changed;
+
 	CREATE TABLE IF NOT EXISTS user_future_offering_engagement_events (
 		id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
 
@@ -6170,6 +6183,7 @@ CREATE CONSTRAINT TRIGGER assert_offering_beta_selection AFTER INSERT OR UPDATE 
 DROP TRIGGER IF EXISTS assert_offering_beta_engagement ON user_future_offering_engagements;
 CREATE CONSTRAINT TRIGGER assert_offering_beta_engagement AFTER INSERT OR UPDATE OR DELETE ON user_future_offering_engagements DEFERRABLE INITIALLY DEFERRED FOR EACH ROW EXECUTE FUNCTION assert_offering_beta_capacity();
 `); err != nil {return fmt.Errorf("initialize offering Beta capacity: %w",err)}
+
 
 	if err := tx.Commit(ctx); err != nil {
 		m.Logger.Error("Failed to commit schema initialization transaction", "error", err)

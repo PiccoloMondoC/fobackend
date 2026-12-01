@@ -1,4 +1,7 @@
+// Package data provides persistence models, database operations, and data-integrity validation.
+//
 // focodebase/fobackend/internal/data/root_continuity.go
+//
 // Shared persistence primitives; authority decisions belong to services or the
 // isolated recovery operator. Callers acquire governance mutex then user locks.
 package data

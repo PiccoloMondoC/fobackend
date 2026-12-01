@@ -1,4 +1,7 @@
+// Package services coordinates application workflows, authorization, and transactional domain operations.
+//
 // focodebase/fobackend/internal/services/merchant_future_offering_readiness_test.go
+//
 //
 // Pure unit tests (no database) for the readiness rule sets. The
 // transaction-bound contributors delegate to these functions.
